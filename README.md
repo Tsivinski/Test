@@ -1,44 +1,235 @@
 # PDF Check Auth
 
-Сервис проверки подлинности банковских чеков с единым backend, веб-интерфейсом и Telegram-ботом.
+Сервис проверки подлинности банковских чеков: `FastAPI` backend, `React` frontend, `Telegram`-бот и фоновые задачи `Celery`.
 
-## Быстрый запуск
+## Выберите способ запуска
+
+- `Вариант A (локально)` — для разработки и отладки.
+- `Вариант B (Docker Compose)` — быстрый изолированный запуск всего стека.
+
+Оба пути полноценные, выберите только один.
+
+## Требования
+
+- `Git`
+- `Python 3.11+`
+- `Node.js 20+` и `npm 10+`
+- `Tesseract OCR` (для локального запуска)
+- `PostgreSQL 14+` (или `SQLite` для упрощенного локального режима)
+- `Redis 6+` (для Celery)
+- `Docker` + `Docker Compose v2` (если выбираете вариант B)
+
+## 1) Скачивание проекта
 
 ```bash
-python -m venv venv
+git clone <YOUR_REPO_URL> PDF
+cd PDF
+```
+
+---
+
+## Вариант A — локальный запуск
+
+### 2A) Настройка backend окружения
+
+macOS/Linux:
+
+```bash
+python3 -m venv venv
 source venv/bin/activate
+pip install --upgrade pip
 pip install -r requirements.txt
 cp .env.example .env
 ```
 
-### Backend API
+Windows PowerShell:
+
+```powershell
+py -m venv venv
+.\venv\Scripts\Activate.ps1
+python -m pip install --upgrade pip
+pip install -r requirements.txt
+Copy-Item .env.example .env
+```
+
+Минимально проверьте в `.env`:
+
+- `DATABASE_URL` (Postgres или SQLite)
+- `SECRET_KEY`
+- `TELEGRAM_TOKEN` (если запускаете бота)
+- `REDIS_URL` (например, `redis://localhost:6379/0`)
+
+Примеры:
+
+- Postgres: `DATABASE_URL=postgresql+asyncpg://user:password@localhost:5432/pdf_check_auth`
+- SQLite: `DATABASE_URL=sqlite+aiosqlite:///./app.db`
+
+### 3A) Настройка frontend окружения
+
+macOS/Linux:
+
+```bash
+cd frontend
+cp .env.example .env.development
+npm install
+cd ..
+```
+
+Windows PowerShell:
+
+```powershell
+cd frontend
+Copy-Item .env.example .env.development
+npm install
+cd ..
+```
+
+`frontend/.env.development`:
+
+- `REACT_APP_API_URL=/api/v1`
+- `REACT_APP_WS_URL=ws://127.0.0.1:8000`
+
+### 4A) Порядок запуска сервисов (локально)
+
+#### A.1 Redis (обязателен для Celery)
+
+```bash
+redis-server
+```
+
+#### A.2 Backend API
 
 ```bash
 uvicorn src.api.main:app --reload --host 0.0.0.0 --port 8000
 ```
 
-- API: `http://localhost:8000`
-- Swagger: `http://localhost:8000/docs`
+Если используете Postgres и миграции:
 
-### Frontend
+```bash
+alembic upgrade head
+```
+
+#### A.3 Celery worker
+
+```bash
+celery -A src.celery_app.app worker -l info
+```
+
+#### A.4 Celery beat (периодические задачи)
+
+```bash
+celery -A src.celery_app.app beat -l info
+```
+
+#### A.5 Frontend
 
 ```bash
 cd frontend
-npm install
 npm start
 ```
 
-- UI: `http://localhost:3000`
-- Для dev обычно используется `REACT_APP_API_URL=/api/v1` + proxy на backend.
-
-### Telegram bot
+#### A.6 Telegram bot
 
 ```bash
-source venv/bin/activate
 python src/bot.py
 ```
 
-Боту нужен `TELEGRAM_TOKEN` в окружении/`.env`.
+---
+
+## Вариант B — Docker Compose
+
+### 2B) Подготовка
+
+```bash
+cp .env.example .env
+cp frontend/.env.example frontend/.env.development
+```
+
+Проверьте `.env` перед запуском:
+
+- `TELEGRAM_TOKEN` (если нужен бот)
+- `SECRET_KEY`
+- можно оставить остальные значения по умолчанию — `docker-compose.yml` задаст рабочие сервисные хосты.
+
+### 3B) Запуск всего стека
+
+```bash
+docker compose up --build -d
+```
+
+Запускается:
+
+- `postgres`
+- `redis`
+- `backend` (FastAPI)
+- `frontend` (React dev server)
+- `bot` (Telegram polling)
+- `celery_worker`
+- `celery_beat`
+
+### 4B) Полезные команды
+
+Логи всего стека:
+
+```bash
+docker compose logs -f
+```
+
+Логи конкретного сервиса:
+
+```bash
+docker compose logs -f backend
+docker compose logs -f bot
+docker compose logs -f celery_worker
+```
+
+Миграции вручную:
+
+```bash
+docker compose exec backend alembic upgrade head
+```
+
+Остановка:
+
+```bash
+docker compose down
+```
+
+Остановка с удалением томов БД/Redis:
+
+```bash
+docker compose down -v
+```
+
+---
+
+## Проверка, что все работает
+
+- Backend health: [http://localhost:8000/health](http://localhost:8000/health)
+- Backend docs: [http://localhost:8000/docs](http://localhost:8000/docs)
+- Frontend: [http://localhost:3000](http://localhost:3000)
+- Бот: отправьте `/start` и загрузите PDF
+
+Smoke checklist:
+
+- Логин в веб-интерфейс проходит.
+- Загрузка документа через UI успешна.
+- Документ получает статус обработки и результат.
+- На странице документа доступны вкладки анализа.
+- Бот отвечает на `/start` и принимает PDF.
+
+## Частые проблемы
+
+- `TELEGRAM_TOKEN не задан`:
+  - Укажите `TELEGRAM_TOKEN` в `.env`.
+- `Connection refused` к Postgres/Redis:
+  - Проверьте, что сервисы подняты (`docker compose ps` или локальные процессы).
+- Frontend не видит API:
+  - Проверьте `REACT_APP_API_URL` и proxy (`frontend/src/setupProxy.js`).
+- Ошибки OCR:
+  - Убедитесь, что установлен `tesseract` (локально) или используйте Docker-стек.
+- Ошибки миграций:
+  - Запустите `alembic upgrade head` из корня проекта (локально или в контейнере backend).
 
 ## Актуальная документация
 
@@ -48,9 +239,10 @@ python src/bot.py
 - Telegram-бот (команды, доступ, интеграция): `docs/architecture/TELEGRAM_BOT_ARCHITECTURE.md`
 - Обучение visual-модели и quality gate: `docs/training/VISION_RECEIPTS.md`
 
-## Что в проекте главное
+## Структура проекта
 
 - `src/api` — FastAPI endpoints и orchestration.
 - `src/verification` — единый пайплайн проверки чека.
 - `frontend/src` — веб-клиент (React/TS).
-- `src/bot.py` — production entrypoint Telegram-бота.
+- `src/bot.py` — entrypoint Telegram-бота.
+- `src/celery_app.py` — Celery app/queues/schedule.
