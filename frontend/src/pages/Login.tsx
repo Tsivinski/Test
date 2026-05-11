@@ -17,8 +17,9 @@ function loginErrorMessage(error: unknown): string {
   if (typeof data?.detail === 'string') {
     return data.detail;
   }
-  if (Array.isArray(data?.detail)) {
-    return data.detail.map((item) => item?.msg ?? String(item)).join(', ');
+  const details = data?.detail;
+  if (Array.isArray(details)) {
+    return details.map((item) => item?.msg ?? String(item)).join(', ');
   }
   if (data?.message) {
     return data.message;

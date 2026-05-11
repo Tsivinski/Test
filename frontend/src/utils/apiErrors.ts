@@ -45,9 +45,10 @@ export function axiosApiErrorMessage(error: unknown, fallback: string): string {
   if (typeof data?.detail === 'string') {
     return appendIncidentId(data.detail, incidentId);
   }
-  if (Array.isArray(data?.detail)) {
+  const detailItems = data?.detail;
+  if (Array.isArray(detailItems)) {
     return appendIncidentId(
-      data.detail.map((x) => x?.msg ?? JSON.stringify(x)).join(', '),
+      detailItems.map((x) => x?.msg ?? JSON.stringify(x)).join(', '),
       incidentId,
     );
   }
