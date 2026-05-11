@@ -1,81 +1,56 @@
 # PDF Check Auth
 
-Интеллектуальная система автоматической проверки подлинности банковских PDF-чеков с использованием искусственного интеллекта и машинного обучения.
+Сервис проверки подлинности банковских чеков с единым backend, веб-интерфейсом и Telegram-ботом.
 
-## 🚀 Быстрый старт
-
-### Установка
+## Быстрый запуск
 
 ```bash
-# Создать виртуальное окружение
 python -m venv venv
-source venv/bin/activate  # Linux/Mac
-# или
-venv\Scripts\activate     # Windows
-
-# Установить зависимости
+source venv/bin/activate
 pip install -r requirements.txt
-
-# Настроить переменные окружения
 cp .env.example .env
-# Отредактировать .env с вашими настройками
 ```
 
-Шрифт для **PDF-отчёта аналитики** (админ): в репозитории лежит `assets/fonts/DejaVuSans.ttf` (OFL). При необходимости переопределите путь через переменную окружения `ANALYTICS_REPORT_FONT_PATH` или установите пакет `fonts-dejavu` в системе/Docker.
-
-### Запуск
+### Backend API
 
 ```bash
-# Запустить API сервер
 uvicorn src.api.main:app --reload --host 0.0.0.0 --port 8000
-
-# API будет доступен по адресу:
-# http://localhost:8000
-# Документация: http://localhost:8000/docs
 ```
 
-## 📚 Документация
+- API: `http://localhost:8000`
+- Swagger: `http://localhost:8000/docs`
 
-### Архитектура и проектирование
+### Frontend
 
-- [PROJECT_IDEA.md](docs/architecture/PROJECT_IDEA.md) - Основная идея проекта
-- [ARCHITECTURE.md](docs/architecture/ARCHITECTURE.md) - Архитектура системы
-- [TECHNICAL_ANALYSIS.md](docs/architecture/TECHNICAL_ANALYSIS.md) - Анализ технологий
-- [AI_SYSTEM_DESIGN.md](docs/architecture/AI_SYSTEM_DESIGN.md) - Дизайн AI системы
-- [API_ARCHITECTURE.md](docs/architecture/API_ARCHITECTURE.md) - Архитектура API
-- [SECURITY_ARCHITECTURE.md](docs/architecture/SECURITY_ARCHITECTURE.md) - Архитектура безопасности
-- [MONITORING_ARCHITECTURE.md](docs/architecture/MONITORING_ARCHITECTURE.md) - Архитектура мониторинга
-- [FRONTEND_ARCHITECTURE.md](docs/architecture/FRONTEND_ARCHITECTURE.md) - Архитектура фронтенда
-- [TELEGRAM_BOT_ARCHITECTURE.md](docs/architecture/TELEGRAM_BOT_ARCHITECTURE.md) - Архитектура Telegram бота
-- [DEPLOYMENT_ARCHITECTURE.md](docs/architecture/DEPLOYMENT_ARCHITECTURE.md) - Архитектура развертывания
-- [TESTING_ARCHITECTURE.md](docs/architecture/TESTING_ARCHITECTURE.md) - Архитектура тестирования
-- [PROJECT_SUMMARY.md](docs/architecture/PROJECT_SUMMARY.md) - Резюме проекта
-
-## 🏗️ Структура проекта
-
-```
-pdf-check-auth/
-├── src/              # Исходный код
-│   ├── api/         # FastAPI приложение
-│   ├── core/        # Ядро системы
-│   ├── services/    # Бизнес-логика
-│   ├── ml/          # ML компоненты
-│   ├── parsers/     # Парсеры
-│   └── bot/         # Telegram бот
-├── tests/           # Тесты
-├── data/            # Данные
-└── docs/            # Документация
+```bash
+cd frontend
+npm install
+npm start
 ```
 
-## 🔧 Технологии
+- UI: `http://localhost:3000`
+- Для dev обычно используется `REACT_APP_API_URL=/api/v1` + proxy на backend.
 
-- **FastAPI** - современный async веб-фреймворк
-- **PostgreSQL** - база данных
-- **PyTorch** - машинное обучение
-- **ONNX Runtime** - оптимизированный inference
-- **Multiple OCR** - Tesseract, EasyOCR, PaddleOCR
-- **XAI** - SHAP, LIME для объяснимости
+### Telegram bot
 
-## 📝 Лицензия
+```bash
+source venv/bin/activate
+python src/bot.py
+```
 
-MIT License
+Боту нужен `TELEGRAM_TOKEN` в окружении/`.env`.
+
+## Актуальная документация
+
+- Общий индекс: `docs/README.md`
+- Проверка чека (pipeline и verdicts): `docs/architecture/CHECK_VERIFICATION.md`
+- Веб-версия (маршруты, API, smoke-check): `docs/web_verification.md`
+- Telegram-бот (команды, доступ, интеграция): `docs/architecture/TELEGRAM_BOT_ARCHITECTURE.md`
+- Обучение visual-модели и quality gate: `docs/training/VISION_RECEIPTS.md`
+
+## Что в проекте главное
+
+- `src/api` — FastAPI endpoints и orchestration.
+- `src/verification` — единый пайплайн проверки чека.
+- `frontend/src` — веб-клиент (React/TS).
+- `src/bot.py` — production entrypoint Telegram-бота.
