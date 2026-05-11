@@ -1,0 +1,57 @@
+.company-settings-container {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.form-checkbox-label {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 14px;
+  color: var(--text-primary);
+  cursor: pointer;
+}
+
+.form-checkbox-label input[type='checkbox'] {
+  width: 18px;
+  height: 18px;
+  cursor: pointer;
+}
+
+.usage-stats {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.usage-stat {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 14px;
+}
+
+.usage-label {
+  color: var(--text-secondary);
+}
+
+.usage-value {
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+.usage-progress-bar {
+  width: 100%;
+  height: 8px;
+  background-color: var(--bg-secondary);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.usage-progress-fill {
+  height: 100%;
+  background-color: var(--primary-color);
+  transition: width 0.3s ease;
+}
+

@@ -1,0 +1,52 @@
+.confidence-gauge-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background-color: var(--bg-primary);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  padding: 24px;
+}
+
+.confidence-gauge-label {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 16px;
+  text-align: center;
+}
+
+.confidence-gauge-chart {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  margin-bottom: 16px;
+}
+
+.confidence-gauge-value {
+  position: absolute;
+  bottom: 10px;
+  font-size: 36px;
+  font-weight: 700;
+  font-family: 'Courier New', monospace;
+}
+
+.confidence-gauge-description {
+  font-size: 14px;
+  font-weight: 600;
+  text-align: center;
+}
+
+.confidence-high {
+  color: var(--success-color);
+}
+
+.confidence-medium {
+  color: var(--color-warning);
+}
+
+.confidence-low {
+  color: var(--danger-color);
+}
+

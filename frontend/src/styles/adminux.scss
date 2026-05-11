@@ -1,0 +1,29 @@
+/**
+ * Adminux Pro SCSS Integration
+ * Main theme: darkblue-dark
+ */
+
+// Import Adminux theme
+@import '../adminux-assets/scss/style-darkblue-dark.scss';
+
+// Custom overrides for React 18 + TypeScript integration
+:root {
+  --adminux-primary: #0d6efd;
+  --adminux-secondary: #6c757d;
+  --adminux-success: #28a745;
+  --adminux-danger: #dc3545;
+  --adminux-warning: #ffc107;
+  --adminux-info: #17a2b8;
+  --adminux-light: #f8f9fa;
+  --adminux-dark: #343a40;
+}
+
+// Smooth scrolling
+html {
+  scroll-behavior: smooth;
+}
+
+// Modern transitions
+* {
+  transition: background-color 0.2s ease, color 0.2s ease;
+}

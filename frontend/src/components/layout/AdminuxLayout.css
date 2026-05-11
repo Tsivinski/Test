@@ -1,0 +1,210 @@
+/* Adminux Layout - Main wrapper */
+
+.adminux-layout {
+  min-height: 100vh;
+  background: var(--color-bg-secondary);
+  color: var(--color-text-primary);
+}
+
+.adminux-content {
+  margin-left: 240px;
+  margin-top: 60px;
+  padding: 30px 0;
+  min-height: calc(100vh - 60px);
+  transition: margin-left 0.3s ease;
+}
+
+.adminux-layout.sidebar-closed .adminux-content {
+  margin-left: 0;
+}
+
+/* Шапка тоже на всю ширину, иначе слева остаётся «полка» 240px */
+.adminux-layout.sidebar-closed .adminux-header {
+  left: 0;
+}
+
+/* Контент дашборда может занять всю ширину области */
+.adminux-layout.sidebar-closed .dashboard {
+  max-width: 100%;
+}
+
+.sidebar-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  z-index: 999;
+  display: none;
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+  .adminux-content {
+    margin-left: 0;
+    padding: 20px 0;
+  }
+  
+  .sidebar-overlay {
+    display: block;
+  }
+  
+  .adminux-layout.sidebar-closed .sidebar-overlay {
+    display: none;
+  }
+}
+
+/* Page Header */
+.page-header {
+  margin-bottom: 30px;
+  padding-bottom: 15px;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.page-header h1 {
+  font-size: 28px;
+  font-weight: 600;
+  color: var(--color-text-primary);
+  margin: 0;
+}
+
+.page-header .breadcrumb {
+  background: transparent;
+  padding: 0;
+  margin: 8px 0 0 0;
+  font-size: 13px;
+}
+
+.page-header .breadcrumb-item + .breadcrumb-item::before {
+  content: '›';
+  color: var(--color-text-secondary);
+}
+
+/* Card styles matching Adminux */
+.adminux-layout .card {
+  border-radius: 8px;
+  border: 1px solid var(--color-border);
+  background: var(--color-bg-primary);
+  color: var(--color-text-primary);
+  box-shadow: var(--shadow-sm);
+  margin-bottom: 20px;
+}
+
+.adminux-layout .card-header {
+  background: var(--color-bg-primary);
+  border-bottom: 1px solid var(--color-border);
+  color: var(--color-text-primary);
+  padding: 15px 20px;
+  font-weight: 600;
+  font-size: 16px;
+}
+
+.adminux-layout .card-body {
+  padding: 20px;
+}
+
+/* Button styles */
+.btn {
+  border-radius: 6px;
+  font-weight: 500;
+  padding: 8px 16px;
+}
+
+.btn-primary {
+  background: #0d6efd;
+  border-color: #0d6efd;
+}
+
+.btn-primary:hover {
+  background: #0b5ed7;
+  border-color: #0b5ed7;
+}
+
+/* Table styles */
+.table {
+  margin: 0;
+}
+
+.adminux-layout .table thead th {
+  border-bottom: 2px solid var(--color-border);
+  font-weight: 600;
+  font-size: 13px;
+  color: var(--color-text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  padding: 12px;
+}
+
+.adminux-layout .table tbody td {
+  padding: 12px;
+  vertical-align: middle;
+  color: var(--color-text-primary);
+  border-color: var(--color-border);
+}
+
+.adminux-layout .table-hover tbody tr:hover {
+  background: var(--color-bg-hover);
+}
+
+/* Badge styles */
+.badge {
+  padding: 4px 10px;
+  font-weight: 500;
+  font-size: 11px;
+  border-radius: 12px;
+}
+
+/* Form styles */
+.adminux-layout .form-control {
+  border-radius: 6px;
+  border: 1px solid var(--color-border);
+  background: var(--color-bg-primary);
+  color: var(--color-text-primary);
+  padding: 8px 12px;
+}
+
+.adminux-layout .form-control:focus {
+  border-color: #0d6efd;
+  box-shadow: 0 0 0 0.2rem rgba(13, 110, 253, 0.25);
+}
+
+.adminux-layout .form-label {
+  font-weight: 500;
+  font-size: 14px;
+  color: var(--color-text-primary);
+  margin-bottom: 6px;
+}
+
+/* Utility classes matching Adminux */
+.fs11 {
+  font-size: 11px;
+}
+
+.fs13 {
+  font-size: 13px;
+}
+
+.fs15 {
+  font-size: 15px;
+}
+
+.fs22 {
+  font-size: 22px;
+}
+
+.adminux-layout .text-muted {
+  color: var(--color-text-secondary) !important;
+}
+
+.font-weight-light {
+  font-weight: 300;
+}
+
+.font-weight-normal {
+  font-weight: 400;
+}
+
+.font-weight-bold {
+  font-weight: 600;
+}

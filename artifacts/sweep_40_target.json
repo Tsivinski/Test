@@ -1,0 +1,5498 @@
+{
+  "best_thresholds": {
+    "t_fake": 0.99,
+    "t_suspicious": 0.99
+  },
+  "points": [
+    {
+      "t_fake": 0.99,
+      "t_suspicious": 0.99,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.99,
+      "t_suspicious": 0.98,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.99,
+      "t_suspicious": 0.97,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.99,
+      "t_suspicious": 0.96,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.99,
+      "t_suspicious": 0.95,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.99,
+      "t_suspicious": 0.94,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.99,
+      "t_suspicious": 0.93,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.99,
+      "t_suspicious": 0.92,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.99,
+      "t_suspicious": 0.91,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.99,
+      "t_suspicious": 0.9,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.99,
+      "t_suspicious": 0.89,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.99,
+      "t_suspicious": 0.88,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.99,
+      "t_suspicious": 0.87,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.99,
+      "t_suspicious": 0.86,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.99,
+      "t_suspicious": 0.85,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.99,
+      "t_suspicious": 0.84,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.99,
+      "t_suspicious": 0.83,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.99,
+      "t_suspicious": 0.82,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.99,
+      "t_suspicious": 0.81,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.99,
+      "t_suspicious": 0.8,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.99,
+      "t_suspicious": 0.79,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.99,
+      "t_suspicious": 0.78,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.99,
+      "t_suspicious": 0.77,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.99,
+      "t_suspicious": 0.76,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.99,
+      "t_suspicious": 0.75,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.99,
+      "t_suspicious": 0.74,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.99,
+      "t_suspicious": 0.73,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.99,
+      "t_suspicious": 0.72,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.99,
+      "t_suspicious": 0.71,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.99,
+      "t_suspicious": 0.7,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.99,
+      "t_suspicious": 0.69,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.99,
+      "t_suspicious": 0.68,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.99,
+      "t_suspicious": 0.67,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.99,
+      "t_suspicious": 0.66,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.99,
+      "t_suspicious": 0.65,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.99,
+      "t_suspicious": 0.64,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.99,
+      "t_suspicious": 0.63,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.99,
+      "t_suspicious": 0.62,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.99,
+      "t_suspicious": 0.61,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.99,
+      "t_suspicious": 0.6,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.98,
+      "t_suspicious": 0.98,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.98,
+      "t_suspicious": 0.97,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.98,
+      "t_suspicious": 0.96,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.98,
+      "t_suspicious": 0.95,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.98,
+      "t_suspicious": 0.94,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.98,
+      "t_suspicious": 0.93,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.98,
+      "t_suspicious": 0.92,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.98,
+      "t_suspicious": 0.91,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.98,
+      "t_suspicious": 0.9,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.98,
+      "t_suspicious": 0.89,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.98,
+      "t_suspicious": 0.88,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.98,
+      "t_suspicious": 0.87,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.98,
+      "t_suspicious": 0.86,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.98,
+      "t_suspicious": 0.85,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.98,
+      "t_suspicious": 0.84,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.98,
+      "t_suspicious": 0.83,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.98,
+      "t_suspicious": 0.82,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.98,
+      "t_suspicious": 0.81,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.98,
+      "t_suspicious": 0.8,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.98,
+      "t_suspicious": 0.79,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.98,
+      "t_suspicious": 0.78,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.98,
+      "t_suspicious": 0.77,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.98,
+      "t_suspicious": 0.76,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.98,
+      "t_suspicious": 0.75,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.98,
+      "t_suspicious": 0.74,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.98,
+      "t_suspicious": 0.73,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.98,
+      "t_suspicious": 0.72,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.98,
+      "t_suspicious": 0.71,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.98,
+      "t_suspicious": 0.7,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.98,
+      "t_suspicious": 0.69,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.98,
+      "t_suspicious": 0.68,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.98,
+      "t_suspicious": 0.67,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.98,
+      "t_suspicious": 0.66,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.98,
+      "t_suspicious": 0.65,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.98,
+      "t_suspicious": 0.64,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.98,
+      "t_suspicious": 0.63,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.98,
+      "t_suspicious": 0.62,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.98,
+      "t_suspicious": 0.61,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.98,
+      "t_suspicious": 0.6,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.97,
+      "t_suspicious": 0.97,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.97,
+      "t_suspicious": 0.96,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.97,
+      "t_suspicious": 0.95,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.97,
+      "t_suspicious": 0.94,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.97,
+      "t_suspicious": 0.93,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.97,
+      "t_suspicious": 0.92,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.97,
+      "t_suspicious": 0.91,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.97,
+      "t_suspicious": 0.9,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.97,
+      "t_suspicious": 0.89,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.97,
+      "t_suspicious": 0.88,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.97,
+      "t_suspicious": 0.87,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.97,
+      "t_suspicious": 0.86,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.97,
+      "t_suspicious": 0.85,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.97,
+      "t_suspicious": 0.84,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.97,
+      "t_suspicious": 0.83,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.97,
+      "t_suspicious": 0.82,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.97,
+      "t_suspicious": 0.81,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.97,
+      "t_suspicious": 0.8,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.97,
+      "t_suspicious": 0.79,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.97,
+      "t_suspicious": 0.78,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.97,
+      "t_suspicious": 0.77,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.97,
+      "t_suspicious": 0.76,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.97,
+      "t_suspicious": 0.75,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.97,
+      "t_suspicious": 0.74,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.97,
+      "t_suspicious": 0.73,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.97,
+      "t_suspicious": 0.72,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.97,
+      "t_suspicious": 0.71,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.97,
+      "t_suspicious": 0.7,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.97,
+      "t_suspicious": 0.69,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.97,
+      "t_suspicious": 0.68,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.97,
+      "t_suspicious": 0.67,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.97,
+      "t_suspicious": 0.66,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.97,
+      "t_suspicious": 0.65,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.97,
+      "t_suspicious": 0.64,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.97,
+      "t_suspicious": 0.63,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.97,
+      "t_suspicious": 0.62,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.97,
+      "t_suspicious": 0.61,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.97,
+      "t_suspicious": 0.6,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.96,
+      "t_suspicious": 0.96,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.96,
+      "t_suspicious": 0.95,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.96,
+      "t_suspicious": 0.94,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.96,
+      "t_suspicious": 0.93,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.96,
+      "t_suspicious": 0.92,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.96,
+      "t_suspicious": 0.91,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.96,
+      "t_suspicious": 0.9,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.96,
+      "t_suspicious": 0.89,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.96,
+      "t_suspicious": 0.88,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.96,
+      "t_suspicious": 0.87,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.96,
+      "t_suspicious": 0.86,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.96,
+      "t_suspicious": 0.85,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.96,
+      "t_suspicious": 0.84,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.96,
+      "t_suspicious": 0.83,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.96,
+      "t_suspicious": 0.82,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.96,
+      "t_suspicious": 0.81,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.96,
+      "t_suspicious": 0.8,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.96,
+      "t_suspicious": 0.79,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.96,
+      "t_suspicious": 0.78,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.96,
+      "t_suspicious": 0.77,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.96,
+      "t_suspicious": 0.76,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.96,
+      "t_suspicious": 0.75,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.96,
+      "t_suspicious": 0.74,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.96,
+      "t_suspicious": 0.73,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.96,
+      "t_suspicious": 0.72,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.96,
+      "t_suspicious": 0.71,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.96,
+      "t_suspicious": 0.7,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.96,
+      "t_suspicious": 0.69,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.96,
+      "t_suspicious": 0.68,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.96,
+      "t_suspicious": 0.67,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.96,
+      "t_suspicious": 0.66,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.96,
+      "t_suspicious": 0.65,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.96,
+      "t_suspicious": 0.64,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.96,
+      "t_suspicious": 0.63,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.96,
+      "t_suspicious": 0.62,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.96,
+      "t_suspicious": 0.61,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.96,
+      "t_suspicious": 0.6,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.95,
+      "t_suspicious": 0.95,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.95,
+      "t_suspicious": 0.94,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.95,
+      "t_suspicious": 0.93,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.95,
+      "t_suspicious": 0.92,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.95,
+      "t_suspicious": 0.91,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.95,
+      "t_suspicious": 0.9,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.95,
+      "t_suspicious": 0.89,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.95,
+      "t_suspicious": 0.88,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.95,
+      "t_suspicious": 0.87,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.95,
+      "t_suspicious": 0.86,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.95,
+      "t_suspicious": 0.85,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.95,
+      "t_suspicious": 0.84,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.95,
+      "t_suspicious": 0.83,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.95,
+      "t_suspicious": 0.82,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.95,
+      "t_suspicious": 0.81,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.95,
+      "t_suspicious": 0.8,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.95,
+      "t_suspicious": 0.79,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.95,
+      "t_suspicious": 0.78,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.95,
+      "t_suspicious": 0.77,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.95,
+      "t_suspicious": 0.76,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.95,
+      "t_suspicious": 0.75,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.95,
+      "t_suspicious": 0.74,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.95,
+      "t_suspicious": 0.73,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.95,
+      "t_suspicious": 0.72,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.95,
+      "t_suspicious": 0.71,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.95,
+      "t_suspicious": 0.7,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.95,
+      "t_suspicious": 0.69,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.95,
+      "t_suspicious": 0.68,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.95,
+      "t_suspicious": 0.67,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.95,
+      "t_suspicious": 0.66,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.95,
+      "t_suspicious": 0.65,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.95,
+      "t_suspicious": 0.64,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.95,
+      "t_suspicious": 0.63,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.95,
+      "t_suspicious": 0.62,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.95,
+      "t_suspicious": 0.61,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.95,
+      "t_suspicious": 0.6,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.94,
+      "t_suspicious": 0.94,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.94,
+      "t_suspicious": 0.93,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.94,
+      "t_suspicious": 0.92,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.94,
+      "t_suspicious": 0.91,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.94,
+      "t_suspicious": 0.9,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.94,
+      "t_suspicious": 0.89,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.94,
+      "t_suspicious": 0.88,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.94,
+      "t_suspicious": 0.87,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.94,
+      "t_suspicious": 0.86,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.94,
+      "t_suspicious": 0.85,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.94,
+      "t_suspicious": 0.84,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.94,
+      "t_suspicious": 0.83,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.94,
+      "t_suspicious": 0.82,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.94,
+      "t_suspicious": 0.81,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.94,
+      "t_suspicious": 0.8,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.94,
+      "t_suspicious": 0.79,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.94,
+      "t_suspicious": 0.78,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.94,
+      "t_suspicious": 0.77,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.94,
+      "t_suspicious": 0.76,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.94,
+      "t_suspicious": 0.75,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.94,
+      "t_suspicious": 0.74,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.94,
+      "t_suspicious": 0.73,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.94,
+      "t_suspicious": 0.72,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.94,
+      "t_suspicious": 0.71,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.94,
+      "t_suspicious": 0.7,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.94,
+      "t_suspicious": 0.69,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.94,
+      "t_suspicious": 0.68,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.94,
+      "t_suspicious": 0.67,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.94,
+      "t_suspicious": 0.66,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.94,
+      "t_suspicious": 0.65,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.94,
+      "t_suspicious": 0.64,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.94,
+      "t_suspicious": 0.63,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.94,
+      "t_suspicious": 0.62,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.94,
+      "t_suspicious": 0.61,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.94,
+      "t_suspicious": 0.6,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.93,
+      "t_suspicious": 0.93,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.93,
+      "t_suspicious": 0.92,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.93,
+      "t_suspicious": 0.91,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.93,
+      "t_suspicious": 0.9,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.93,
+      "t_suspicious": 0.89,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.93,
+      "t_suspicious": 0.88,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.93,
+      "t_suspicious": 0.87,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.93,
+      "t_suspicious": 0.86,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.93,
+      "t_suspicious": 0.85,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.93,
+      "t_suspicious": 0.84,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.93,
+      "t_suspicious": 0.83,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.93,
+      "t_suspicious": 0.82,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.93,
+      "t_suspicious": 0.81,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.93,
+      "t_suspicious": 0.8,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.93,
+      "t_suspicious": 0.79,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.93,
+      "t_suspicious": 0.78,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.93,
+      "t_suspicious": 0.77,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.93,
+      "t_suspicious": 0.76,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.93,
+      "t_suspicious": 0.75,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.93,
+      "t_suspicious": 0.74,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.93,
+      "t_suspicious": 0.73,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.93,
+      "t_suspicious": 0.72,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.93,
+      "t_suspicious": 0.71,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.93,
+      "t_suspicious": 0.7,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.93,
+      "t_suspicious": 0.69,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.93,
+      "t_suspicious": 0.68,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.93,
+      "t_suspicious": 0.67,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.93,
+      "t_suspicious": 0.66,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.93,
+      "t_suspicious": 0.65,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.93,
+      "t_suspicious": 0.64,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.93,
+      "t_suspicious": 0.63,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.93,
+      "t_suspicious": 0.62,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.93,
+      "t_suspicious": 0.61,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.93,
+      "t_suspicious": 0.6,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.92,
+      "t_suspicious": 0.92,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.92,
+      "t_suspicious": 0.91,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.92,
+      "t_suspicious": 0.9,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.92,
+      "t_suspicious": 0.89,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.92,
+      "t_suspicious": 0.88,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.92,
+      "t_suspicious": 0.87,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.92,
+      "t_suspicious": 0.86,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.92,
+      "t_suspicious": 0.85,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.92,
+      "t_suspicious": 0.84,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.92,
+      "t_suspicious": 0.83,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.92,
+      "t_suspicious": 0.82,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.92,
+      "t_suspicious": 0.81,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.92,
+      "t_suspicious": 0.8,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.92,
+      "t_suspicious": 0.79,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.92,
+      "t_suspicious": 0.78,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.92,
+      "t_suspicious": 0.77,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.92,
+      "t_suspicious": 0.76,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.92,
+      "t_suspicious": 0.75,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.92,
+      "t_suspicious": 0.74,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.92,
+      "t_suspicious": 0.73,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.92,
+      "t_suspicious": 0.72,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.92,
+      "t_suspicious": 0.71,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.92,
+      "t_suspicious": 0.7,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.92,
+      "t_suspicious": 0.69,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.92,
+      "t_suspicious": 0.68,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.92,
+      "t_suspicious": 0.67,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.92,
+      "t_suspicious": 0.66,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.92,
+      "t_suspicious": 0.65,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.92,
+      "t_suspicious": 0.64,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.92,
+      "t_suspicious": 0.63,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.92,
+      "t_suspicious": 0.62,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.92,
+      "t_suspicious": 0.61,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.92,
+      "t_suspicious": 0.6,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.91,
+      "t_suspicious": 0.91,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.91,
+      "t_suspicious": 0.9,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.91,
+      "t_suspicious": 0.89,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.91,
+      "t_suspicious": 0.88,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.91,
+      "t_suspicious": 0.87,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.91,
+      "t_suspicious": 0.86,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.91,
+      "t_suspicious": 0.85,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.91,
+      "t_suspicious": 0.84,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.91,
+      "t_suspicious": 0.83,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.91,
+      "t_suspicious": 0.82,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.91,
+      "t_suspicious": 0.81,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.91,
+      "t_suspicious": 0.8,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.91,
+      "t_suspicious": 0.79,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.91,
+      "t_suspicious": 0.78,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.91,
+      "t_suspicious": 0.77,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.91,
+      "t_suspicious": 0.76,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.91,
+      "t_suspicious": 0.75,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.91,
+      "t_suspicious": 0.74,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.91,
+      "t_suspicious": 0.73,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.91,
+      "t_suspicious": 0.72,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.91,
+      "t_suspicious": 0.71,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.91,
+      "t_suspicious": 0.7,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.91,
+      "t_suspicious": 0.69,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.91,
+      "t_suspicious": 0.68,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.91,
+      "t_suspicious": 0.67,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.91,
+      "t_suspicious": 0.66,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.91,
+      "t_suspicious": 0.65,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.91,
+      "t_suspicious": 0.64,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.91,
+      "t_suspicious": 0.63,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.91,
+      "t_suspicious": 0.62,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.91,
+      "t_suspicious": 0.61,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.91,
+      "t_suspicious": 0.6,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.9,
+      "t_suspicious": 0.9,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.9,
+      "t_suspicious": 0.89,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.9,
+      "t_suspicious": 0.88,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.9,
+      "t_suspicious": 0.87,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.9,
+      "t_suspicious": 0.86,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.9,
+      "t_suspicious": 0.85,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.9,
+      "t_suspicious": 0.84,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.9,
+      "t_suspicious": 0.83,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.9,
+      "t_suspicious": 0.82,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.9,
+      "t_suspicious": 0.81,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.9,
+      "t_suspicious": 0.8,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.9,
+      "t_suspicious": 0.79,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.9,
+      "t_suspicious": 0.78,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.9,
+      "t_suspicious": 0.77,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.9,
+      "t_suspicious": 0.76,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.9,
+      "t_suspicious": 0.75,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.9,
+      "t_suspicious": 0.74,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.9,
+      "t_suspicious": 0.73,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.9,
+      "t_suspicious": 0.72,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.9,
+      "t_suspicious": 0.71,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.9,
+      "t_suspicious": 0.7,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.9,
+      "t_suspicious": 0.69,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.9,
+      "t_suspicious": 0.68,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.9,
+      "t_suspicious": 0.67,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.9,
+      "t_suspicious": 0.66,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.9,
+      "t_suspicious": 0.65,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.9,
+      "t_suspicious": 0.64,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.9,
+      "t_suspicious": 0.63,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.9,
+      "t_suspicious": 0.62,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.9,
+      "t_suspicious": 0.61,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.9,
+      "t_suspicious": 0.6,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.89,
+      "t_suspicious": 0.89,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.89,
+      "t_suspicious": 0.88,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.89,
+      "t_suspicious": 0.87,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.89,
+      "t_suspicious": 0.86,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.89,
+      "t_suspicious": 0.85,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.89,
+      "t_suspicious": 0.84,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.89,
+      "t_suspicious": 0.83,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.89,
+      "t_suspicious": 0.82,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.89,
+      "t_suspicious": 0.81,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.89,
+      "t_suspicious": 0.8,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.89,
+      "t_suspicious": 0.79,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.89,
+      "t_suspicious": 0.78,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.89,
+      "t_suspicious": 0.77,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.89,
+      "t_suspicious": 0.76,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.89,
+      "t_suspicious": 0.75,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.89,
+      "t_suspicious": 0.74,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.89,
+      "t_suspicious": 0.73,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.89,
+      "t_suspicious": 0.72,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.89,
+      "t_suspicious": 0.71,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.89,
+      "t_suspicious": 0.7,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.89,
+      "t_suspicious": 0.69,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.89,
+      "t_suspicious": 0.68,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.89,
+      "t_suspicious": 0.67,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.89,
+      "t_suspicious": 0.66,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.89,
+      "t_suspicious": 0.65,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.89,
+      "t_suspicious": 0.64,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.89,
+      "t_suspicious": 0.63,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.89,
+      "t_suspicious": 0.62,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.89,
+      "t_suspicious": 0.61,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.89,
+      "t_suspicious": 0.6,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.88,
+      "t_suspicious": 0.88,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.88,
+      "t_suspicious": 0.87,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.88,
+      "t_suspicious": 0.86,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.88,
+      "t_suspicious": 0.85,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.88,
+      "t_suspicious": 0.84,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.88,
+      "t_suspicious": 0.83,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.88,
+      "t_suspicious": 0.82,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.88,
+      "t_suspicious": 0.81,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.88,
+      "t_suspicious": 0.8,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.88,
+      "t_suspicious": 0.79,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.88,
+      "t_suspicious": 0.78,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.88,
+      "t_suspicious": 0.77,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.88,
+      "t_suspicious": 0.76,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.88,
+      "t_suspicious": 0.75,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.88,
+      "t_suspicious": 0.74,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.88,
+      "t_suspicious": 0.73,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.88,
+      "t_suspicious": 0.72,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.88,
+      "t_suspicious": 0.71,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.88,
+      "t_suspicious": 0.7,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.88,
+      "t_suspicious": 0.69,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.88,
+      "t_suspicious": 0.68,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.88,
+      "t_suspicious": 0.67,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.88,
+      "t_suspicious": 0.66,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.88,
+      "t_suspicious": 0.65,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.88,
+      "t_suspicious": 0.64,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.88,
+      "t_suspicious": 0.63,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.88,
+      "t_suspicious": 0.62,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.88,
+      "t_suspicious": 0.61,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.88,
+      "t_suspicious": 0.6,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.87,
+      "t_suspicious": 0.87,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.87,
+      "t_suspicious": 0.86,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.87,
+      "t_suspicious": 0.85,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.87,
+      "t_suspicious": 0.84,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.87,
+      "t_suspicious": 0.83,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.87,
+      "t_suspicious": 0.82,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.87,
+      "t_suspicious": 0.81,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.87,
+      "t_suspicious": 0.8,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.87,
+      "t_suspicious": 0.79,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.87,
+      "t_suspicious": 0.78,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.87,
+      "t_suspicious": 0.77,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.87,
+      "t_suspicious": 0.76,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.87,
+      "t_suspicious": 0.75,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.87,
+      "t_suspicious": 0.74,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.87,
+      "t_suspicious": 0.73,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.87,
+      "t_suspicious": 0.72,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.87,
+      "t_suspicious": 0.71,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.87,
+      "t_suspicious": 0.7,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.87,
+      "t_suspicious": 0.69,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.87,
+      "t_suspicious": 0.68,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.87,
+      "t_suspicious": 0.67,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.87,
+      "t_suspicious": 0.66,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.87,
+      "t_suspicious": 0.65,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.87,
+      "t_suspicious": 0.64,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.87,
+      "t_suspicious": 0.63,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.87,
+      "t_suspicious": 0.62,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.87,
+      "t_suspicious": 0.61,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.87,
+      "t_suspicious": 0.6,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.86,
+      "t_suspicious": 0.86,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.86,
+      "t_suspicious": 0.85,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.86,
+      "t_suspicious": 0.84,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.86,
+      "t_suspicious": 0.83,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.86,
+      "t_suspicious": 0.82,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.86,
+      "t_suspicious": 0.81,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.86,
+      "t_suspicious": 0.8,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.86,
+      "t_suspicious": 0.79,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.86,
+      "t_suspicious": 0.78,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.86,
+      "t_suspicious": 0.77,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.86,
+      "t_suspicious": 0.76,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.86,
+      "t_suspicious": 0.75,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.86,
+      "t_suspicious": 0.74,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.86,
+      "t_suspicious": 0.73,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.86,
+      "t_suspicious": 0.72,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.86,
+      "t_suspicious": 0.71,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.86,
+      "t_suspicious": 0.7,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.86,
+      "t_suspicious": 0.69,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.86,
+      "t_suspicious": 0.68,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.86,
+      "t_suspicious": 0.67,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.86,
+      "t_suspicious": 0.66,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.86,
+      "t_suspicious": 0.65,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.86,
+      "t_suspicious": 0.64,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.86,
+      "t_suspicious": 0.63,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.86,
+      "t_suspicious": 0.62,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.86,
+      "t_suspicious": 0.61,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.86,
+      "t_suspicious": 0.6,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.85,
+      "t_suspicious": 0.85,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.85,
+      "t_suspicious": 0.84,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.85,
+      "t_suspicious": 0.83,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.85,
+      "t_suspicious": 0.82,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.85,
+      "t_suspicious": 0.81,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.85,
+      "t_suspicious": 0.8,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.85,
+      "t_suspicious": 0.79,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.85,
+      "t_suspicious": 0.78,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.85,
+      "t_suspicious": 0.77,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.85,
+      "t_suspicious": 0.76,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.85,
+      "t_suspicious": 0.75,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.85,
+      "t_suspicious": 0.74,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.85,
+      "t_suspicious": 0.73,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.85,
+      "t_suspicious": 0.72,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.85,
+      "t_suspicious": 0.71,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.85,
+      "t_suspicious": 0.7,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.85,
+      "t_suspicious": 0.69,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.85,
+      "t_suspicious": 0.68,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.85,
+      "t_suspicious": 0.67,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.85,
+      "t_suspicious": 0.66,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.85,
+      "t_suspicious": 0.65,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.85,
+      "t_suspicious": 0.64,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.85,
+      "t_suspicious": 0.63,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.85,
+      "t_suspicious": 0.62,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.85,
+      "t_suspicious": 0.61,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.85,
+      "t_suspicious": 0.6,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.84,
+      "t_suspicious": 0.84,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.84,
+      "t_suspicious": 0.83,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.84,
+      "t_suspicious": 0.82,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.84,
+      "t_suspicious": 0.81,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.84,
+      "t_suspicious": 0.8,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.84,
+      "t_suspicious": 0.79,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.84,
+      "t_suspicious": 0.78,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.84,
+      "t_suspicious": 0.77,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.84,
+      "t_suspicious": 0.76,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.84,
+      "t_suspicious": 0.75,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.84,
+      "t_suspicious": 0.74,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.84,
+      "t_suspicious": 0.73,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.84,
+      "t_suspicious": 0.72,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.84,
+      "t_suspicious": 0.71,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.84,
+      "t_suspicious": 0.7,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.84,
+      "t_suspicious": 0.69,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.84,
+      "t_suspicious": 0.68,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.84,
+      "t_suspicious": 0.67,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.84,
+      "t_suspicious": 0.66,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.84,
+      "t_suspicious": 0.65,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.84,
+      "t_suspicious": 0.64,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.84,
+      "t_suspicious": 0.63,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.84,
+      "t_suspicious": 0.62,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.84,
+      "t_suspicious": 0.61,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.84,
+      "t_suspicious": 0.6,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.83,
+      "t_suspicious": 0.83,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.83,
+      "t_suspicious": 0.82,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.83,
+      "t_suspicious": 0.81,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.83,
+      "t_suspicious": 0.8,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.83,
+      "t_suspicious": 0.79,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.83,
+      "t_suspicious": 0.78,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.83,
+      "t_suspicious": 0.77,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.83,
+      "t_suspicious": 0.76,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.83,
+      "t_suspicious": 0.75,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.83,
+      "t_suspicious": 0.74,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.83,
+      "t_suspicious": 0.73,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.83,
+      "t_suspicious": 0.72,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.83,
+      "t_suspicious": 0.71,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.83,
+      "t_suspicious": 0.7,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.83,
+      "t_suspicious": 0.69,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.83,
+      "t_suspicious": 0.68,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.83,
+      "t_suspicious": 0.67,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.83,
+      "t_suspicious": 0.66,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.83,
+      "t_suspicious": 0.65,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.83,
+      "t_suspicious": 0.64,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.83,
+      "t_suspicious": 0.63,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.83,
+      "t_suspicious": 0.62,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.83,
+      "t_suspicious": 0.61,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.83,
+      "t_suspicious": 0.6,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.82,
+      "t_suspicious": 0.82,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.82,
+      "t_suspicious": 0.81,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.82,
+      "t_suspicious": 0.8,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.82,
+      "t_suspicious": 0.79,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.82,
+      "t_suspicious": 0.78,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.82,
+      "t_suspicious": 0.77,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.82,
+      "t_suspicious": 0.76,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.82,
+      "t_suspicious": 0.75,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.82,
+      "t_suspicious": 0.74,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.82,
+      "t_suspicious": 0.73,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.82,
+      "t_suspicious": 0.72,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.82,
+      "t_suspicious": 0.71,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.82,
+      "t_suspicious": 0.7,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.82,
+      "t_suspicious": 0.69,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.82,
+      "t_suspicious": 0.68,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.82,
+      "t_suspicious": 0.67,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.82,
+      "t_suspicious": 0.66,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.82,
+      "t_suspicious": 0.65,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.82,
+      "t_suspicious": 0.64,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.82,
+      "t_suspicious": 0.63,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.82,
+      "t_suspicious": 0.62,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.82,
+      "t_suspicious": 0.61,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.82,
+      "t_suspicious": 0.6,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.81,
+      "t_suspicious": 0.81,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.81,
+      "t_suspicious": 0.8,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.81,
+      "t_suspicious": 0.79,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.81,
+      "t_suspicious": 0.78,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.81,
+      "t_suspicious": 0.77,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.81,
+      "t_suspicious": 0.76,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.81,
+      "t_suspicious": 0.75,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.81,
+      "t_suspicious": 0.74,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.81,
+      "t_suspicious": 0.73,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.81,
+      "t_suspicious": 0.72,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.81,
+      "t_suspicious": 0.71,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.81,
+      "t_suspicious": 0.7,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.81,
+      "t_suspicious": 0.69,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.81,
+      "t_suspicious": 0.68,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.81,
+      "t_suspicious": 0.67,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.81,
+      "t_suspicious": 0.66,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.81,
+      "t_suspicious": 0.65,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.81,
+      "t_suspicious": 0.64,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.81,
+      "t_suspicious": 0.63,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.81,
+      "t_suspicious": 0.62,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.81,
+      "t_suspicious": 0.61,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.81,
+      "t_suspicious": 0.6,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.8,
+      "t_suspicious": 0.8,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.8,
+      "t_suspicious": 0.79,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.8,
+      "t_suspicious": 0.78,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.8,
+      "t_suspicious": 0.77,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.8,
+      "t_suspicious": 0.76,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.8,
+      "t_suspicious": 0.75,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.8,
+      "t_suspicious": 0.74,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.8,
+      "t_suspicious": 0.73,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.8,
+      "t_suspicious": 0.72,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.8,
+      "t_suspicious": 0.71,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.8,
+      "t_suspicious": 0.7,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.8,
+      "t_suspicious": 0.69,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.8,
+      "t_suspicious": 0.68,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.8,
+      "t_suspicious": 0.67,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.8,
+      "t_suspicious": 0.66,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.8,
+      "t_suspicious": 0.65,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.8,
+      "t_suspicious": 0.64,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.8,
+      "t_suspicious": 0.63,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.8,
+      "t_suspicious": 0.62,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.8,
+      "t_suspicious": 0.61,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    },
+    {
+      "t_fake": 0.8,
+      "t_suspicious": 0.6,
+      "fp_original_non_authentic": 0.0,
+      "fp_original_non_authentic_rate": 0.0,
+      "recall_fake_non_authentic": 0.030303030303030304,
+      "recall_fake_strict": 0.030303030303030304,
+      "miss_fake_as_authentic": 0.9696969696969697
+    }
+  ]
+}

@@ -1,0 +1,189 @@
+/**
+ * Authentication pages styles.
+ */
+
+/* Подключается из App.tsx после глобальных стилей, чтобы фон логина не перебивался порядком CSS. */
+.auth-container {
+  box-sizing: border-box;
+  min-height: 100vh;
+  min-height: 100dvh;
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+  background-color: #0f172a;
+  background-image:
+    radial-gradient(circle at 12% 18%, rgba(59, 130, 246, 0.18), transparent 40%),
+    radial-gradient(circle at 88% 20%, rgba(99, 102, 241, 0.14), transparent 45%),
+    linear-gradient(165deg, #0b1220 0%, #0f172a 45%, #1e293b 100%);
+  background-repeat: no-repeat;
+  background-size: cover;
+}
+
+html[data-theme='light'] .auth-container {
+  background-color: #f8fafc;
+  background-image:
+    radial-gradient(circle at 18% 12%, rgba(59, 130, 246, 0.12), transparent 42%),
+    radial-gradient(circle at 82% 18%, rgba(148, 163, 184, 0.2), transparent 48%),
+    linear-gradient(180deg, #f1f5f9 0%, #e2e8f0 100%);
+}
+
+.auth-card {
+  background-color: var(--color-bg-primary);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+  padding: 2.5rem;
+  width: 100%;
+  max-width: 480px;
+}
+
+.auth-header {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.auth-header h1 {
+  font-size: 1.75rem;
+  color: var(--color-primary);
+  margin-bottom: 0.5rem;
+}
+
+.auth-header p {
+  color: var(--color-text-secondary);
+  font-size: 1rem;
+}
+
+.auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+.btn-full {
+  width: 100%;
+  margin-top: 0.5rem;
+}
+
+.auth-footer {
+  margin-top: 1.5rem;
+  text-align: center;
+  color: var(--color-text-secondary);
+}
+
+.link {
+  color: var(--color-primary);
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.link:hover {
+  text-decoration: underline;
+}
+
+.label {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.forgot-link {
+  font-size: 0.875rem;
+  color: var(--color-primary);
+  text-decoration: none;
+  margin-left: 12px;
+  white-space: nowrap;
+}
+
+.forgot-link:hover {
+  text-decoration: underline;
+}
+
+.checkbox-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.875rem;
+  color: var(--text-primary);
+  cursor: pointer;
+}
+
+.checkbox-label input[type='checkbox'] {
+  width: 16px;
+  height: 16px;
+  cursor: pointer;
+}
+
+.password-strength {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 8px;
+}
+
+.strength-bars {
+  display: flex;
+  gap: 4px;
+  flex: 1;
+}
+
+.strength-bar {
+  height: 4px;
+  flex: 1;
+  background-color: var(--border-color);
+  border-radius: 2px;
+  transition: background-color 0.3s ease;
+}
+
+.strength-bar.active {
+  background-color: var(--danger-color);
+}
+
+.password-strength-medium .strength-bar.active {
+  background-color: var(--color-warning);
+}
+
+.password-strength-strong .strength-bar.active {
+  background-color: var(--success-color);
+}
+
+.strength-label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  min-width: 100px;
+}
+
+.password-strength-weak .strength-label {
+  color: var(--danger-color);
+}
+
+.password-strength-medium .strength-label {
+  color: var(--color-warning);
+}
+
+.password-strength-strong .strength-label {
+  color: var(--success-color);
+}
+
+.loading-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+}
+

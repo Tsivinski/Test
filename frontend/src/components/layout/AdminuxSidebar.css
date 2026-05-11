@@ -1,0 +1,243 @@
+/* Adminux Sidebar Styles - Ported to match Adminux Pro design */
+
+.adminux-sidebar {
+  position: fixed;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 240px;
+  background: #1a2433;
+  color: #fff;
+  transition: transform 0.3s ease;
+  z-index: 1000;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+.adminux-sidebar.closed {
+  transform: translateX(-100%);
+  pointer-events: none;
+}
+
+.adminux-sidebar .logo {
+  display: flex;
+  align-items: center;
+  padding: 20px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.adminux-sidebar .logo-icon {
+  font-size: 32px;
+  margin-right: 12px;
+  color: #0d6efd;
+}
+
+.adminux-sidebar .logo-icon i {
+  font-size: 32px;
+}
+
+.adminux-sidebar .logo-text h5 {
+  font-size: 22px;
+  margin: 0;
+  font-weight: 600;
+}
+
+.adminux-sidebar .logo-text p {
+  font-size: 11px;
+  margin: 0;
+  text-transform: uppercase;
+  opacity: 0.7;
+}
+
+.adminux-sidebar .subtitle {
+  padding: 15px 20px 10px;
+  font-size: 11px;
+  text-transform: uppercase;
+  font-weight: 600;
+  opacity: 0.5;
+  letter-spacing: 1px;
+  margin: 0;
+}
+
+.adminux-sidebar .nav {
+  padding: 0;
+  list-style: none;
+  margin: 0;
+}
+
+.adminux-sidebar .nav-item {
+  position: relative;
+}
+
+/* Блок «Настройки» прижат вниз — без верхней разделительной линии от Bootstrap/Adminux */
+.adminux-sidebar .nav.flex-column.mt-auto {
+  border-top: none !important;
+  padding-top: 0;
+}
+
+.adminux-sidebar .nav-link {
+  display: flex;
+  align-items: center;
+  padding: 12px 20px;
+  color: rgba(255, 255, 255, 0.8);
+  text-decoration: none;
+  transition: all 0.2s ease;
+  cursor: pointer;
+}
+
+.adminux-sidebar .nav-link:hover {
+  background: rgba(255, 255, 255, 0.05);
+  color: #fff;
+}
+
+.adminux-sidebar .nav-link.active {
+  background: rgba(13, 110, 253, 0.1);
+  color: #0d6efd;
+  border-left: 3px solid #0d6efd;
+}
+
+.adminux-sidebar .nav-link .icon {
+  font-size: 20px;
+  margin-right: 12px;
+  width: 20px;
+}
+
+.adminux-sidebar .nav-link span {
+  flex: 1;
+  font-size: 14px;
+}
+
+.adminux-sidebar .nav-link .arrow {
+  font-size: 20px;
+  transition: transform 0.2s ease;
+}
+
+.adminux-sidebar .dropdown.show .arrow {
+  transform: rotate(180deg);
+}
+
+/* Свой класс вместо Bootstrap .dropdown-toggle — иначе подмешивается caret (::after) */
+.adminux-sidebar .sidebar-submenu-toggle {
+  cursor: pointer;
+  user-select: none;
+  border: none !important;
+  border-bottom: none !important;
+  outline: none !important;
+  box-shadow: none !important;
+  background-image: none !important;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Глобальный Adminux SCSS красит .dropdown.show > .dropdown-toggle градиентом и .icon в primary —
+   у нас триггер без .dropdown-toggle, но цвет #0d6efd на .nav-link из темы может дать «полоску» */
+.adminux-sidebar .nav-item.dropdown .nav-link.sidebar-submenu-toggle {
+  color: rgba(255, 255, 255, 0.85) !important;
+  background-image: none !important;
+  border-bottom: none !important;
+  box-shadow: none !important;
+}
+
+.adminux-sidebar .nav-item.dropdown .nav-link.sidebar-submenu-toggle .icon {
+  color: rgba(255, 255, 255, 0.9) !important;
+  background-color: rgba(255, 255, 255, 0.08) !important;
+  background-image: none !important;
+}
+
+.adminux-sidebar .nav-item.dropdown.show .nav-link.sidebar-submenu-toggle .icon,
+.adminux-sidebar .nav-item.dropdown .nav-link.sidebar-submenu-toggle.sidebar-dd-expanded .icon {
+  color: #fff !important;
+  background-color: rgba(13, 110, 253, 0.35) !important;
+}
+
+.adminux-sidebar .nav-item.dropdown .nav-link.sidebar-submenu-toggle::before,
+.adminux-sidebar .nav-item.dropdown .nav-link.sidebar-submenu-toggle::after {
+  display: none !important;
+  content: none !important;
+  border: none !important;
+}
+
+.adminux-sidebar .nav-link.sidebar-submenu-toggle:focus,
+.adminux-sidebar .nav-link.sidebar-submenu-toggle:focus-visible,
+.adminux-sidebar .nav-link.sidebar-submenu-toggle:active {
+  outline: none !important;
+  box-shadow: none !important;
+  border: none !important;
+}
+
+.adminux-sidebar .nav-link.sidebar-submenu-toggle.sidebar-dd-expanded {
+  background: rgba(255, 255, 255, 0.08) !important;
+  background-image: none !important;
+  color: #fff !important;
+  border-left: none !important;
+  border-bottom: none !important;
+}
+
+.adminux-sidebar .dropdown .nav {
+  padding: 4px 0 8px;
+  margin: 0;
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.3s ease;
+  border: none !important;
+}
+
+.adminux-sidebar .dropdown.show .nav,
+.adminux-sidebar .dropdown .nav.d-block {
+  max-height: 500px;
+}
+
+/* Sub-items: inset pill highlight — avoids misaligned left bar vs sidebar edge */
+.adminux-sidebar .dropdown .nav .nav-item {
+  margin: 0 10px;
+}
+
+.adminux-sidebar .dropdown .nav .nav-link {
+  display: block;
+  padding: 10px 14px 10px 42px;
+  font-size: 13px;
+  line-height: 1.3;
+  border-radius: 8px;
+  border-left: none !important;
+}
+
+.adminux-sidebar .dropdown .nav .nav-link:hover {
+  background: rgba(255, 255, 255, 0.06);
+  color: #fff;
+}
+
+.adminux-sidebar .dropdown .nav .nav-link.active {
+  background: rgba(13, 110, 253, 0.25);
+  color: #8bb9fe;
+  font-weight: 600;
+  border-left: none !important;
+}
+
+/* Scrollbar */
+.adminux-sidebar::-webkit-scrollbar {
+  width: 6px;
+}
+
+.adminux-sidebar::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.adminux-sidebar::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 3px;
+}
+
+.adminux-sidebar::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.3);
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+  .adminux-sidebar {
+    width: 240px;
+    transform: translateX(-100%);
+  }
+  
+  .adminux-sidebar.open {
+    transform: translateX(0);
+  }
+}

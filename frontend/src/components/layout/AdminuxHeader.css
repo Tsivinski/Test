@@ -1,0 +1,151 @@
+/* Adminux Header Styles - Ported to match Adminux Pro design */
+
+.adminux-header {
+  position: fixed;
+  top: 0;
+  right: 0;
+  left: 240px;
+  height: 60px;
+  background: var(--color-bg-primary);
+  border-bottom: 1px solid var(--color-border);
+  z-index: 999;
+  transition: left 0.3s ease;
+}
+
+.adminux-header .navbar {
+  height: 100%;
+  padding: 0 20px;
+}
+
+.adminux-header .menu-btn {
+  color: var(--color-text-primary);
+  padding: 8px;
+  margin-right: 15px;
+}
+
+.adminux-header .menu-btn i {
+  font-size: 24px;
+}
+
+.adminux-header .theme-toggle-btn {
+  color: var(--color-text-primary);
+  padding: 8px 10px;
+  text-decoration: none;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+.adminux-header .theme-toggle-btn:hover {
+  color: var(--color-primary);
+}
+
+.adminux-header .nav-link {
+  position: relative;
+  color: var(--color-text-primary);
+  padding: 8px 12px;
+  display: flex;
+  align-items: center;
+  text-decoration: none;
+}
+
+.adminux-header .nav-link i {
+  font-size: 24px;
+}
+
+.header-profile-cluster {
+  gap: 6px;
+}
+
+.adminux-header .profile-email-link {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--color-text-primary);
+  text-decoration: none;
+  max-width: min(280px, 28vw);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  padding: 4px 8px;
+  border-radius: 6px;
+}
+
+.adminux-header .profile-email-link:hover {
+  color: var(--color-primary);
+  background: var(--color-bg-hover);
+}
+
+.adminux-header .profile-menu-toggle::after {
+  display: none;
+}
+
+/* Profile Dropdown */
+.adminux-header .profile-dropdown {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.adminux-header .profile-avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.adminux-header .profile-info {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  margin-left: 8px;
+}
+
+/* Dropdown Menus */
+.adminux-header .dropdown-menu {
+  border-radius: 8px;
+  box-shadow: var(--shadow-lg);
+  border: 1px solid var(--color-border);
+  background: var(--color-bg-primary);
+  margin-top: 8px;
+  min-width: 250px;
+}
+
+.adminux-header .dropdown-header {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--color-text-secondary);
+  padding: 12px 20px 8px;
+}
+
+.adminux-header .dropdown-item {
+  padding: 10px 20px;
+  font-size: 14px;
+  color: var(--color-text-primary);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.adminux-header .dropdown-item i {
+  font-size: 20px;
+  color: var(--color-text-secondary);
+}
+
+.adminux-header .dropdown-item:hover,
+.adminux-header .dropdown-item:focus {
+  background: var(--color-bg-hover);
+  color: var(--color-text-primary);
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+  .adminux-header {
+    left: 0;
+  }
+}

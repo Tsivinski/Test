@@ -1,0 +1,39 @@
+name: strict-quality-gate
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "0 3 * * *"
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install deps
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+      - name: Run aggressive fake-detection quality gate
+        env:
+          AUTHENTICITY_SOLE_UNKNOWN_PRODUCER_AS_AUTHENTIC: "1"
+          VISUAL_ML_HIGH_RISK_REQUIRES_WEAK_SIGNAL: "1"
+          # Recommended defaults for dual-threshold policy (override via repo vars if needed)
+          VISUAL_ML_HIGH_RISK_FAKE_MIN: ${{ vars.VISUAL_ML_HIGH_RISK_FAKE_MIN }}
+          VISUAL_ML_HIGH_RISK_SUSPICIOUS_MIN: ${{ vars.VISUAL_ML_HIGH_RISK_SUSPICIOUS_MIN }}
+          # Configure in repository/organization secrets or env:
+          RECEIPT_TRAIN_ORIG_DIR: ${{ vars.RECEIPT_TRAIN_ORIG_DIR }}
+          RECEIPT_TRAIN_FAKE_DIR: ${{ vars.RECEIPT_TRAIN_FAKE_DIR }}
+          VISUAL_ML_MODEL_PATH: ${{ vars.VISUAL_ML_MODEL_PATH }}
+        run: |
+          python scripts/batch_verify_receipt_folders.py \
+            --original-dir "${RECEIPT_TRAIN_ORIG_DIR}" \
+            --fake-dir "${RECEIPT_TRAIN_FAKE_DIR}" \
+            --report artifacts/folder_verify_report_ci.csv \
+            --require-fp-original-non-authentic-rate-max 0.05 \
+            --require-recall-fake-strict-min 0.4 \
+            --require-miss-fake-as-authentic-max 0.6 \
+            --active-learning-out artifacts/fake_missed_as_authentic_ci.jsonl
