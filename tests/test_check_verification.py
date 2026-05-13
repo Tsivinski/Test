@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 from decimal import Decimal
+from pathlib import Path
 
 import pytest
 from sqlalchemy import create_engine
@@ -52,6 +53,31 @@ def test_normalize_legacy_invalid_structure():
         normalize_legacy_verdict_message("INVALID_PDF_STRUCTURE in report")
         == VerdictCode.WRONG_BYTES.value
     )
+
+
+def test_normalize_legacy_russian_date_metadata():
+    assert (
+        normalize_legacy_verdict_message("Дата модификации раньше даты создания")
+        == VerdictCode.FAKE_PROOF_WRONG_METADATA.value
+    )
+
+
+def test_metadata_stage_both_suspicious_flags_add_both_verdicts():
+    """Не теряем FAKE_PROOF_WRONG_METADATA при одновременном suspicious_producer."""
+    pipe = CheckVerificationPipeline.__new__(CheckVerificationPipeline)  # type: ignore[misc]
+    parsed = {
+        "metadata": {"producer": "EvilProducer", "creator": ""},
+        "security_data": {
+            "suspicious_metadata": True,
+            "suspicious_producer": True,
+            "red_flags": [],
+        },
+    }
+    v, ev = pipe._metadata_stage(parsed)
+    assert VerdictCode.UNKNOWN_PRODUCER.value in v
+    assert VerdictCode.FAKE_PROOF_WRONG_METADATA.value in v
+    assert "suspicious_producer" in ev["flags"]
+    assert "metadata_tamper" in ev["flags"]
 
 
 def test_verdict_message_ru():
@@ -158,9 +184,44 @@ def test_duplicate_perceptual_phash(memory_db):
 
     pipe = CheckVerificationPipeline(db)
     v_dup, ev_dup = pipe._duplicate_stage(d2)
-    assert VerdictCode.PROOF_EXISTS.value in v_dup
-    assert ev_dup.get("match_kind") == "perceptual"
-    assert ev_dup.get("hamming_distance") == 0
+    assert v_dup == []
+    assert ev_dup.get("perceptual_match_kind") == "perceptual"
+    assert ev_dup.get("perceptual_hamming_distance") == 0
+
+
+def test_pipeline_run_records_processing_timing(memory_db, tmp_path):
+    db, cid, uid = memory_db
+    root = tmp_path / "uploads"
+    root.mkdir(parents=True)
+    rel = Path("documents") / str(cid) / str(uid) / "timing" / "f.pdf"
+    full = root / rel
+    full.parent.mkdir(parents=True, exist_ok=True)
+    pdf_bytes = b"%PDF-1.4 pytest"
+    full.write_bytes(pdf_bytes)
+
+    doc = Document(
+        document_id="doc_timing",
+        user_id=uid,
+        company_id=cid,
+        filename="f.pdf",
+        original_filename="f.pdf",
+        file_path=rel.as_posix(),
+        file_size=len(pdf_bytes),
+        status=ProcessingStatus.PENDING.value,
+    )
+    db.add(doc)
+    db.commit()
+    db.refresh(doc)
+
+    pipe = CheckVerificationPipeline(db, root)
+    pipe.run(doc, full)
+    db.refresh(doc)
+
+    assert doc.processing_started_at is not None
+    assert doc.processing_completed_at is not None
+    assert doc.processing_time_ms is not None
+    assert doc.processing_time_ms > 0
+    assert doc.status == ProcessingStatus.COMPLETED.value
 
 
 def test_phash_hamming_distance():

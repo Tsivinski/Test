@@ -1,0 +1,524 @@
+[
+  {
+    "document_id": "doc_kq2UxJUTGX6wgBYNb5jMUg",
+    "file_name": "date_not_match_1_5cdd9517.pdf",
+    "status": "completed",
+    "authenticity_status": "authentic",
+    "authenticity_score": 0.95,
+    "bank_name": "Т-Банк",
+    "extracted_amount": 2000.0,
+    "check_date": "2025-09-06",
+    "check_number": "",
+    "created_at": "2026-05-11T11:59:14",
+    "extracted_data": null,
+    "metadata_analysis": {
+      "pdf_metadata": {
+        "producer": "Skia/PDF m105",
+        "creator": "Chromium",
+        "title": "",
+        "author": "",
+        "subject": "",
+        "keywords": "",
+        "created": "D:20250906145619Z",
+        "modified": "D:20250906175954+03'00'",
+        "pdf_version": "1.4",
+        "page_count": 1,
+        "file_size": 56936
+      },
+      "content_file_hash": "1748be52bc68ccce8f51ee7545b003c8"
+    }
+  },
+  {
+    "document_id": "doc_MNUOZzEeMbH0pwAPYn17gg",
+    "file_name": "date_not_match_2_b0c64bed.pdf",
+    "status": "completed",
+    "authenticity_status": "authentic",
+    "authenticity_score": 0.95,
+    "bank_name": "Ozon",
+    "extracted_amount": 2000.0,
+    "check_date": "2025-09-06",
+    "check_number": "",
+    "created_at": "2026-05-11T11:59:14",
+    "extracted_data": null,
+    "metadata_analysis": {
+      "pdf_metadata": {
+        "producer": "Skia/PDF m105",
+        "creator": "Chromium",
+        "title": "",
+        "author": "",
+        "subject": "",
+        "keywords": "",
+        "created": "D:20250906151132+00'00'",
+        "modified": "D:20250906151132+00'00'",
+        "pdf_version": "1.4",
+        "page_count": 1,
+        "file_size": 50140
+      },
+      "content_file_hash": "5a09e584752ef317f1988925fd58bd9c"
+    }
+  },
+  {
+    "document_id": "doc_nZHJDE86_pyCtffttTmduQ",
+    "file_name": "fake_proof_fonts_not_match_1_745c8309.pdf",
+    "status": "completed",
+    "authenticity_status": "fake",
+    "authenticity_score": 0.25,
+    "bank_name": "Т-Банк",
+    "extracted_amount": 2000.0,
+    "check_date": "2025-09-06",
+    "check_number": "",
+    "created_at": "2026-05-11T11:59:14",
+    "extracted_data": null,
+    "metadata_analysis": {
+      "pdf_metadata": {
+        "producer": "Skia/PDF m105",
+        "creator": "Chromium",
+        "title": "",
+        "author": "",
+        "subject": "",
+        "keywords": "",
+        "created": "D:20250906145619Z",
+        "modified": "D:20250906175954+03'00'",
+        "pdf_version": "1.4",
+        "page_count": 1,
+        "file_size": 56946
+      },
+      "content_file_hash": "e5839144e01de039f4d42cf3c657465f"
+    }
+  },
+  {
+    "document_id": "doc_hH68dviNi0gWCUN3mne12g",
+    "file_name": "fake_proof_fonts_not_match_2_544531d4.pdf",
+    "status": "completed",
+    "authenticity_status": "fake",
+    "authenticity_score": 0.25,
+    "bank_name": "Ozon",
+    "extracted_amount": 2000.0,
+    "check_date": "2025-09-06",
+    "check_number": "",
+    "created_at": "2026-05-11T11:59:14",
+    "extracted_data": null,
+    "metadata_analysis": {
+      "pdf_metadata": {
+        "producer": "Skia/PDF m105",
+        "creator": "Chromium",
+        "title": "",
+        "author": "",
+        "subject": "",
+        "keywords": "",
+        "created": "D:20250906151132+00'00'",
+        "modified": "D:20250906151132+00'00'",
+        "pdf_version": "1.4",
+        "page_count": 1,
+        "file_size": 50151
+      },
+      "content_file_hash": "7a20d6edab80402b00adf20cc481e17d"
+    }
+  },
+  {
+    "document_id": "doc_Cd4CNsyjBhxH-sYoxuAqag",
+    "file_name": "fake_proof_modified_1_8cd0c347.pdf",
+    "status": "completed",
+    "authenticity_status": "fake",
+    "authenticity_score": 0.25,
+    "bank_name": "Т-Банк",
+    "extracted_amount": 2000.0,
+    "check_date": "2025-09-06",
+    "check_number": "",
+    "created_at": "2026-05-11T11:59:14",
+    "extracted_data": null,
+    "metadata_analysis": {
+      "pdf_metadata": {
+        "producer": "Skia/PDF m105",
+        "creator": "Chromium",
+        "title": "",
+        "author": "",
+        "subject": "",
+        "keywords": "",
+        "created": "D:20250906145619Z",
+        "modified": "D:20250906175954+03'00'",
+        "pdf_version": "1.4",
+        "page_count": 1,
+        "file_size": 56943
+      },
+      "content_file_hash": "4a13b403d5ac92eb8d6e4397db72f3af"
+    }
+  },
+  {
+    "document_id": "doc_VBaLUN0kqJ3mbrK3ygpfNA",
+    "file_name": "fake_proof_modified_2_e0cfa37f.pdf",
+    "status": "completed",
+    "authenticity_status": "fake",
+    "authenticity_score": 0.25,
+    "bank_name": "Ozon",
+    "extracted_amount": 2000.0,
+    "check_date": "2025-09-06",
+    "check_number": "",
+    "created_at": "2026-05-11T11:59:14",
+    "extracted_data": null,
+    "metadata_analysis": {
+      "pdf_metadata": {
+        "producer": "Skia/PDF m105",
+        "creator": "Chromium",
+        "title": "",
+        "author": "",
+        "subject": "",
+        "keywords": "",
+        "created": "D:20250906151132+00'00'",
+        "modified": "D:20250906151132+00'00'",
+        "pdf_version": "1.4",
+        "page_count": 1,
+        "file_size": 50148
+      },
+      "content_file_hash": "779230cdf9f5539a46fa790c289deab1"
+    }
+  },
+  {
+    "document_id": "doc_1etwt2rlRpyYVYMDe36Abg",
+    "file_name": "fake_proof_wrong_logo_position_1_9bd7387c.pdf",
+    "status": "completed",
+    "authenticity_status": "fake",
+    "authenticity_score": 0.25,
+    "bank_name": "Т-Банк",
+    "extracted_amount": 2000.0,
+    "check_date": "2025-09-06",
+    "check_number": "",
+    "created_at": "2026-05-11T11:59:14",
+    "extracted_data": null,
+    "metadata_analysis": {
+      "pdf_metadata": {
+        "producer": "Skia/PDF m105",
+        "creator": "Chromium",
+        "title": "",
+        "author": "",
+        "subject": "",
+        "keywords": "",
+        "created": "D:20250906145619Z",
+        "modified": "D:20250906175954+03'00'",
+        "pdf_version": "1.4",
+        "page_count": 1,
+        "file_size": 56951
+      },
+      "content_file_hash": "bbdab2cc6a64e54f3d0ba5d9091db630"
+    }
+  },
+  {
+    "document_id": "doc_RFQ1Mwf2qKEvzpiP3Yz9MA",
+    "file_name": "fake_proof_wrong_logo_position_2_2123de21.pdf",
+    "status": "completed",
+    "authenticity_status": "fake",
+    "authenticity_score": 0.25,
+    "bank_name": "Ozon",
+    "extracted_amount": 2000.0,
+    "check_date": "2025-09-06",
+    "check_number": "",
+    "created_at": "2026-05-11T11:59:14",
+    "extracted_data": null,
+    "metadata_analysis": {
+      "pdf_metadata": {
+        "producer": "Skia/PDF m105",
+        "creator": "Chromium",
+        "title": "",
+        "author": "",
+        "subject": "",
+        "keywords": "",
+        "created": "D:20250906151132+00'00'",
+        "modified": "D:20250906151132+00'00'",
+        "pdf_version": "1.4",
+        "page_count": 1,
+        "file_size": 50157
+      },
+      "content_file_hash": "bc4e032f7913058529a2a3cee2cf1f19"
+    }
+  },
+  {
+    "document_id": "doc_LYzFKTIVfhaYIqYyQOMP1A",
+    "file_name": "incorrect_1_440780ad.pdf",
+    "status": "completed",
+    "authenticity_status": "fake",
+    "authenticity_score": 0.15,
+    "bank_name": "",
+    "extracted_amount": null,
+    "check_date": null,
+    "check_number": "",
+    "created_at": "2026-05-11T11:59:15",
+    "extracted_data": null,
+    "metadata_analysis": {
+      "pdf_metadata": {
+        "producer": "",
+        "creator": "",
+        "title": "",
+        "author": "",
+        "subject": "",
+        "keywords": "",
+        "created": "",
+        "modified": "",
+        "pdf_version": "1.7",
+        "page_count": 1,
+        "file_size": 730
+      },
+      "content_file_hash": "7396bd83f04aaf6673a0272de7bda3b2"
+    }
+  },
+  {
+    "document_id": "doc_LJ2s_On9MvLHVqGMtI303A",
+    "file_name": "incorrect_2_56ad694c.pdf",
+    "status": "completed",
+    "authenticity_status": "fake",
+    "authenticity_score": 0.15,
+    "bank_name": "",
+    "extracted_amount": null,
+    "check_date": null,
+    "check_number": "",
+    "created_at": "2026-05-11T11:59:15",
+    "extracted_data": null,
+    "metadata_analysis": {
+      "pdf_metadata": {
+        "producer": "",
+        "creator": "",
+        "title": "",
+        "author": "",
+        "subject": "",
+        "keywords": "",
+        "created": "",
+        "modified": "",
+        "pdf_version": "1.7",
+        "page_count": 1,
+        "file_size": 730
+      },
+      "content_file_hash": "90a19007a26156896cbbd58622b0c07b"
+    }
+  },
+  {
+    "document_id": "doc_0aYllX6wxje_jqTAnfeZ0Q",
+    "file_name": "ml_high_fake_risk_1_a8d78132.pdf",
+    "status": "completed",
+    "authenticity_status": "fake",
+    "authenticity_score": 0.25,
+    "bank_name": "Т-Банк",
+    "extracted_amount": 2000.0,
+    "check_date": "2025-09-06",
+    "check_number": "",
+    "created_at": "2026-05-11T11:59:15",
+    "extracted_data": null,
+    "metadata_analysis": {
+      "pdf_metadata": {
+        "producer": "Skia/PDF m105",
+        "creator": "Chromium",
+        "title": "",
+        "author": "",
+        "subject": "",
+        "keywords": "",
+        "created": "D:20250906145619Z",
+        "modified": "D:20250906175954+03'00'",
+        "pdf_version": "1.4",
+        "page_count": 1,
+        "file_size": 56918
+      },
+      "content_file_hash": "3c9b4412bb93dbda3e1e46001ddcc5c9"
+    }
+  },
+  {
+    "document_id": "doc_8OaDewsHlHe5x3YEErmD_A",
+    "file_name": "ml_high_fake_risk_2_3c271574.pdf",
+    "status": "completed",
+    "authenticity_status": "fake",
+    "authenticity_score": 0.25,
+    "bank_name": "Ozon",
+    "extracted_amount": 2000.0,
+    "check_date": "2025-09-06",
+    "check_number": "",
+    "created_at": "2026-05-11T11:59:15",
+    "extracted_data": null,
+    "metadata_analysis": {
+      "pdf_metadata": {
+        "producer": "Skia/PDF m105",
+        "creator": "Chromium",
+        "title": "",
+        "author": "",
+        "subject": "",
+        "keywords": "",
+        "created": "D:20250906151132+00'00'",
+        "modified": "D:20250906151132+00'00'",
+        "pdf_version": "1.4",
+        "page_count": 1,
+        "file_size": 50123
+      },
+      "content_file_hash": "6d370fd4e72833ca4425f4380a452a7c"
+    }
+  },
+  {
+    "document_id": "doc_YShkpzA0c-ImCjJLTRLoEg",
+    "file_name": "proof_exists_1_fa7e530a.pdf",
+    "status": "completed",
+    "authenticity_status": "authentic",
+    "authenticity_score": 0.95,
+    "bank_name": "Т-Банк",
+    "extracted_amount": 2000.0,
+    "check_date": "2025-09-06",
+    "check_number": "",
+    "created_at": "2026-05-11T11:59:16",
+    "extracted_data": null,
+    "metadata_analysis": {
+      "pdf_metadata": {
+        "producer": "Skia/PDF m105",
+        "creator": "Chromium",
+        "title": "",
+        "author": "",
+        "subject": "",
+        "keywords": "",
+        "created": "D:20250906145619Z",
+        "modified": "D:20250906175954+03'00'",
+        "pdf_version": "1.4",
+        "page_count": 1,
+        "file_size": 56908
+      },
+      "content_file_hash": "a9d874a1cda871185e0fff20f0a4e195"
+    }
+  },
+  {
+    "document_id": "doc_7sN26GTNLDVejo5Zvamhbw",
+    "file_name": "proof_exists_2_59385ef7.pdf",
+    "status": "completed",
+    "authenticity_status": "authentic",
+    "authenticity_score": 0.95,
+    "bank_name": "Ozon",
+    "extracted_amount": 2000.0,
+    "check_date": "2025-09-06",
+    "check_number": "",
+    "created_at": "2026-05-11T11:59:16",
+    "extracted_data": null,
+    "metadata_analysis": {
+      "pdf_metadata": {
+        "producer": "Skia/PDF m105",
+        "creator": "Chromium",
+        "title": "",
+        "author": "",
+        "subject": "",
+        "keywords": "",
+        "created": "D:20250906151132+00'00'",
+        "modified": "D:20250906151132+00'00'",
+        "pdf_version": "1.4",
+        "page_count": 1,
+        "file_size": 50113
+      },
+      "content_file_hash": "cbeb0944745ee676e682312b5139267b"
+    }
+  },
+  {
+    "document_id": "doc_KH9Z6YkCg6IOUvi32F9RJg",
+    "file_name": "wrong_bytes_1_56515f03.pdf",
+    "status": "completed",
+    "authenticity_status": "authentic",
+    "authenticity_score": 0.95,
+    "bank_name": "Т-Банк",
+    "extracted_amount": 2000.0,
+    "check_date": "2025-09-06",
+    "check_number": "",
+    "created_at": "2026-05-11T11:59:16",
+    "extracted_data": null,
+    "metadata_analysis": {
+      "pdf_metadata": {
+        "producer": "Skia/PDF m105",
+        "creator": "Chromium",
+        "title": "",
+        "author": "",
+        "subject": "",
+        "keywords": "",
+        "created": "D:20250906145619Z",
+        "modified": "D:20250906175954+03'00'",
+        "pdf_version": "1.4",
+        "page_count": 1,
+        "file_size": 56906
+      },
+      "content_file_hash": "655b87382a3473445a6f7ff3da8804bd"
+    }
+  },
+  {
+    "document_id": "doc_Ujgm2An6wFrGBf38sRagpw",
+    "file_name": "wrong_bytes_2_59a5ae57.pdf",
+    "status": "completed",
+    "authenticity_status": "authentic",
+    "authenticity_score": 0.95,
+    "bank_name": "Ozon",
+    "extracted_amount": 2000.0,
+    "check_date": "2025-09-06",
+    "check_number": "",
+    "created_at": "2026-05-11T11:59:17",
+    "extracted_data": null,
+    "metadata_analysis": {
+      "pdf_metadata": {
+        "producer": "Skia/PDF m105",
+        "creator": "Chromium",
+        "title": "",
+        "author": "",
+        "subject": "",
+        "keywords": "",
+        "created": "D:20250906151132+00'00'",
+        "modified": "D:20250906151132+00'00'",
+        "pdf_version": "1.4",
+        "page_count": 1,
+        "file_size": 50111
+      },
+      "content_file_hash": "09145bc144f0e83cfefee7e9adcc9353"
+    }
+  },
+  {
+    "document_id": "doc_xQWqxA6-cbiw41wvriSZeA",
+    "file_name": "wrong_status_1_2c0268ef.pdf",
+    "status": "completed",
+    "authenticity_status": "authentic",
+    "authenticity_score": 0.95,
+    "bank_name": "Т-Банк",
+    "extracted_amount": 2000.0,
+    "check_date": "2025-09-06",
+    "check_number": "",
+    "created_at": "2026-05-11T11:59:19",
+    "extracted_data": null,
+    "metadata_analysis": {
+      "pdf_metadata": {
+        "producer": "Skia/PDF m105",
+        "creator": "Chromium",
+        "title": "",
+        "author": "",
+        "subject": "",
+        "keywords": "",
+        "created": "D:20250906145619Z",
+        "modified": "D:20250906175954+03'00'",
+        "pdf_version": "1.4",
+        "page_count": 1,
+        "file_size": 56908
+      },
+      "content_file_hash": "b5b6719ce4ef7134a50b142221dc6c48"
+    }
+  },
+  {
+    "document_id": "doc_MEWCh-NAMQYBlV2hymIttQ",
+    "file_name": "wrong_status_2_d3c2b725.pdf",
+    "status": "completed",
+    "authenticity_status": "authentic",
+    "authenticity_score": 0.95,
+    "bank_name": "Ozon",
+    "extracted_amount": 2000.0,
+    "check_date": "2025-09-06",
+    "check_number": "",
+    "created_at": "2026-05-11T11:59:21",
+    "extracted_data": null,
+    "metadata_analysis": {
+      "pdf_metadata": {
+        "producer": "Skia/PDF m105",
+        "creator": "Chromium",
+        "title": "",
+        "author": "",
+        "subject": "",
+        "keywords": "",
+        "created": "D:20250906151132+00'00'",
+        "modified": "D:20250906151132+00'00'",
+        "pdf_version": "1.4",
+        "page_count": 1,
+        "file_size": 50113
+      },
+      "content_file_hash": "4e19767b38133eb355dbc185951a8a10"
+    }
+  }
+]

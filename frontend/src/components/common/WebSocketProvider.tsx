@@ -36,7 +36,7 @@ export const WebSocketProvider: React.FC<{ children: React.ReactNode }> = ({ chi
         break;
 
       case 'document_processing':
-        // Silent update - just update UI
+        // Прогресс в realtimeStore; DocumentDetails подхватывает document_id + progress.
         break;
 
       case 'document_processed':

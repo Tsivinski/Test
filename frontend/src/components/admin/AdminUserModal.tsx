@@ -119,6 +119,7 @@ export const AdminUserModal: React.FC<AdminUserModalProps> = ({
         toast.success('Пользователь создан');
       } else if (user) {
         await api.updateUser(user.id, {
+          email: email.trim() || undefined,
           first_name: firstName.trim() || undefined,
           last_name: lastName.trim() || undefined,
           phone: phone.trim() || undefined,
@@ -179,7 +180,14 @@ export const AdminUserModal: React.FC<AdminUserModalProps> = ({
           {mode === 'edit' && (
             <div className="form-group">
               <label className="form-label">Email</label>
-              <input type="email" className="form-input" value={email} disabled />
+              <input
+                type="email"
+                className="form-input"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                required
+                autoComplete="off"
+              />
             </div>
           )}
           <div className="form-group">

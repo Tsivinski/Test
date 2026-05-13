@@ -24,11 +24,14 @@ from src.api.v1.users.routes import router as users_router
 from src.api.v1.companies.routes import router as companies_router
 from src.api.v1.settings.routes import router as settings_router
 from src.api.v1.ml.inference import router as ml_router
+from src.api.v1.ml.explain import router as ml_explain_router
 from src.api.v1.export.routes import router as export_router
 from src.api.v1.websocket.routes import router as websocket_router
 from src.api.v1.analytics.routes import router as analytics_router
 from src.api.v1.admin.models import router as admin_models_router
 from src.api.v1.admin.monitoring import router as admin_monitoring_router
+from src.api.v1.admin.bank_pdf_metadata_rules import router as admin_bank_pdf_meta_router
+from src.api.v1.admin.reference_receipt_templates import router as admin_ref_templates_router
 from src.api.v1.health import router as health_router
 from src.api.internal_error import (
     log_unhandled_exception,
@@ -61,6 +64,29 @@ async def _startup_logging() -> None:
     from src.db.init_schema import init_schema
 
     init_schema()
+
+    try:
+        from src.db.database import SessionLocal
+        from src.services.pdf_metadata_allowlist_cache import refresh_pdf_metadata_allowlist_from_db
+
+        _db = SessionLocal()
+        try:
+            refresh_pdf_metadata_allowlist_from_db(_db)
+        finally:
+            _db.close()
+    except Exception as ex:
+        log.warning("PDF metadata allowlist preload skipped: %s", ex)
+
+    from src.services.redis_websocket_bridge import start_redis_websocket_bridge
+
+    start_redis_websocket_bridge()
+
+
+@app.on_event("shutdown")
+async def _shutdown_redis_bridge() -> None:
+    from src.services.redis_websocket_bridge import stop_redis_websocket_bridge
+
+    await stop_redis_websocket_bridge()
 
 
 def _cors_allow_origins() -> list[str]:
@@ -112,11 +138,14 @@ app.include_router(users_router, prefix="/api/v1")
 app.include_router(companies_router, prefix="/api/v1")
 app.include_router(settings_router, prefix="/api/v1")
 app.include_router(ml_router, prefix="/api/v1")
+app.include_router(ml_explain_router, prefix="/api/v1")
 app.include_router(export_router, prefix="/api/v1")
 app.include_router(websocket_router)
 app.include_router(analytics_router, prefix="/api/v1")
 app.include_router(admin_models_router, prefix="/api/v1")
 app.include_router(admin_monitoring_router, prefix="/api/v1")
+app.include_router(admin_bank_pdf_meta_router, prefix="/api/v1")
+app.include_router(admin_ref_templates_router, prefix="/api/v1")
 app.include_router(health_router, prefix="/api/v1")
 
 

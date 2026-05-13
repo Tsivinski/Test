@@ -9,6 +9,7 @@ from datetime import datetime
 from typing import Any, Dict, List, Tuple
 
 import fitz  # PyMuPDF
+from src.parsers.advanced_parser import AdvancedCheckParser
 
 
 def simple_extract_text(pdf_path: str) -> str:
@@ -53,6 +54,7 @@ def simple_extract_features_and_verdicts(
     print(f"🔄 Обработка PDF: {pdf_path}")
 
     try:
+        advanced_parser = AdvancedCheckParser()
         # Извлекаем текст
         print("📄 Извлечение текста...")
         text = simple_extract_text(pdf_path)
@@ -69,42 +71,15 @@ def simple_extract_features_and_verdicts(
 
         # Определяем банк
         print("🏦 Определение банка...")
-        issuer = None
-        if "Сбербанк" in text or "Sberbank" in text or "СБП" in text:
-            issuer = "Сбербанк"
-        elif "Альфа" in text or "Alfa" in text:
-            issuer = "Альфабанк"
-        elif "ПСБ" in text or "Промсвязьбанк" in text:
-            issuer = "ПСБ"
-        elif "Т-Банк" in text or "Tinkoff" in text:
-            issuer = "Т-Банк"
-        elif "ВТБ" in text or "VTB" in text or "ВБРР" in text:
-            issuer = "ВТБ"
-        elif "Райффайзен" in text or "Raiffeisen" in text:
-            issuer = "Райффайзен"
+        issuer = advanced_parser._extract_bank(text)
+        if issuer == "Неизвестно":
+            issuer = None
 
         print(f"🏦 Банк: {issuer or 'Не определен'}")
 
         # Извлекаем сумму
         print("💰 Извлечение суммы...")
-        amount = None
-        amount_patterns = [
-            r"Сумма:\s*([\d\s,]+[.,]?\d*)\s?[₽руб]",
-            r"Amount:\s*([\d\s,]+[.,]?\d*)\s?[₽руб]",
-            r"([\d\s,]+[.,]?\d*)\s?[₽руб]",
-            r"([\d\s,]+[.,]?\d*)\s?RUB",
-            r"([\d\s,]+[.,]?\d*)\s?руб",
-        ]
-
-        for pattern in amount_patterns:
-            matches = re.findall(pattern, text, re.IGNORECASE)
-            if matches:
-                try:
-                    amount_str = matches[0].replace(",", ".").replace(" ", "")
-                    amount = float(amount_str)
-                    break
-                except ValueError:
-                    continue
+        amount = advanced_parser._extract_amount(text)
 
         print(f"💰 Сумма: {amount or 'Не определена'}")
 

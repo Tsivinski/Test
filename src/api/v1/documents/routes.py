@@ -17,6 +17,35 @@ from .schemas import (
 router = APIRouter(prefix="/documents", tags=["documents"])
 
 
+def _extract_primary_verdict(document: Document) -> str | None:
+    details = document.authenticity_details if isinstance(document.authenticity_details, dict) else {}
+    summary = document.extraction_summary if isinstance(document.extraction_summary, dict) else {}
+    for src in (details, summary):
+        verdicts = src.get("verdicts")
+        if isinstance(verdicts, list):
+            for verdict in verdicts:
+                if isinstance(verdict, str) and verdict.strip():
+                    return verdict.strip()
+    return None
+
+
+def _paginate_items(items: list[Document], pagination: PaginationParams) -> PaginatedResponse:
+    total = len(items)
+    start = pagination.offset
+    end = start + pagination.limit
+    page_items = items[start:end]
+    total_pages = (total + pagination.page_size - 1) // pagination.page_size if total > 0 else 0
+    return PaginatedResponse(
+        items=page_items,
+        total=total,
+        page=pagination.page,
+        page_size=pagination.page_size,
+        total_pages=total_pages,
+        has_next=pagination.page < total_pages,
+        has_prev=pagination.page > 1,
+    )
+
+
 @router.get("", response_model=PaginatedResponse[DocumentListResponse])
 async def list_documents(
     pagination: PaginationParams = Depends(),
@@ -73,7 +102,13 @@ async def list_documents(
     
     # Сортировка по дате создания (новые первыми)
     query = query.order_by(Document.created_at.desc())
-    
+
+    # primary_verdict вычисляется из JSON payload, поэтому фильтрация идёт post-query.
+    if filter_params.primary_verdict:
+        want = filter_params.primary_verdict.strip().lower()
+        items = [d for d in query.all() if (_extract_primary_verdict(d) or "").lower() == want]
+        return _paginate_items(items, pagination)
+
     # Пагинация
     return paginate_query(query, pagination, db)
 

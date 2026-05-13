@@ -74,6 +74,7 @@ def user_with_document(client: TestClient, tmp_path: Path, monkeypatch: pytest.M
             authenticity_status=AuthenticityStatus.AUTHENTIC.value,
             authenticity_score=Decimal("0.9500"),
             extracted_bank="SeedBank",
+            processing_time_ms=1800,
         )
         db.add(doc)
         db.commit()
@@ -172,8 +173,8 @@ def test_analytics_overview_keys_and_mock_processing_time(
         "top_banks",
     ):
         assert key in data
-    # Известное ограничение бэкенда (см. docs/web_verification.md G3)
-    assert data["average_processing_time"] == 42
+    # Среднее время — по processing_time_ms у completed (см. analytics_compute); в фикстуре 1800 ms → 1.8 с.
+    assert data["average_processing_time"] == 1.8
 
 
 def test_analytics_trends_custom_date_range(client: TestClient, user_with_document: dict) -> None:

@@ -5,6 +5,8 @@ export interface Verdict {
   id: number;
   category: string;
   message: string;
+  /** Канонический код вердикта (если известен) — для фильтрации дубликатов и подсказок. */
+  code?: string;
   severity: 'critical' | 'high' | 'medium' | 'low';
   confidence?: number;
   timestamp?: string;
@@ -12,9 +14,11 @@ export interface Verdict {
 
 interface VerdictPanelProps {
   verdicts: Verdict[];
+  /** Когда список вердиктов пуст, но есть XAI/heatmap — короткое пояснение вместо «не найдены». */
+  insightWhenEmpty?: string;
 }
 
-export const VerdictPanel: React.FC<VerdictPanelProps> = ({ verdicts }) => {
+export const VerdictPanel: React.FC<VerdictPanelProps> = ({ verdicts, insightWhenEmpty }) => {
   const [filter, setFilter] = useState<'all' | 'critical' | 'high' | 'medium' | 'low'>('all');
   const [searchTerm, setSearchTerm] = useState('');
 
@@ -48,7 +52,7 @@ export const VerdictPanel: React.FC<VerdictPanelProps> = ({ verdicts }) => {
     verdicts.filter((v) => v.severity === severity).length;
 
   return (
-    <div className="verdict-panel-container">
+    <div className="verdict-panel-container verdict-panel-selectable">
       <div className="verdict-panel-header">
         <h3 className="verdict-panel-title">Вердикты ({verdicts.length})</h3>
         <div className="verdict-panel-stats">
@@ -111,7 +115,13 @@ export const VerdictPanel: React.FC<VerdictPanelProps> = ({ verdicts }) => {
 
       <div className="verdict-panel-list">
         {filteredVerdicts.length === 0 ? (
-          <div className="verdict-empty">Вердикты не найдены</div>
+          verdicts.length === 0 && insightWhenEmpty ? (
+            <div className="verdict-empty verdict-empty-insight">{insightWhenEmpty}</div>
+          ) : verdicts.length === 0 ? (
+            <div className="verdict-empty">Вердикты не найдены</div>
+          ) : (
+            <div className="verdict-empty">По фильтру или запросу ничего не найдено</div>
+          )
         ) : (
           filteredVerdicts.map((verdict) => (
             <div key={verdict.id} className={`verdict-item ${getSeverityClass(verdict.severity)}`}>
@@ -119,6 +129,11 @@ export const VerdictPanel: React.FC<VerdictPanelProps> = ({ verdicts }) => {
                 <span className="verdict-item-icon">{getSeverityIcon(verdict.severity)}</span>
                 <div className="verdict-item-info">
                   <span className="verdict-item-category">{verdict.category}</span>
+                  {verdict.code ? (
+                    <span className="verdict-item-code" title="Код вердикта в API">
+                      {verdict.code}
+                    </span>
+                  ) : null}
                   {verdict.confidence != null && (
                     <span className="verdict-item-confidence">
                       уверенность {Math.round(verdict.confidence * 100)}%

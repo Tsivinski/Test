@@ -21,6 +21,11 @@ from src.models.system_log import SystemLog
 from src.models.file_storage import FileStorage
 from src.models.ai_settings_history import AiSettingsHistory
 from src.models.system_settings_history import SystemSettingsHistory
+from src.models.bank_pdf_metadata_allowlist import BankPdfMetadataAllowlist
+from src.models.reference_receipt_template import (
+    ReferenceReceiptTemplate,
+    ReferenceTemplateRoi,
+)
 from src.models.enums import (
     UserRole, ProcessingStatus, AuthenticityStatus,
     DocumentLabelType, ModelStatus, ModelType,
@@ -51,6 +56,9 @@ __all__ = [
     "FileStorage",
     "AiSettingsHistory",
     "SystemSettingsHistory",
+    "BankPdfMetadataAllowlist",
+    "ReferenceReceiptTemplate",
+    "ReferenceTemplateRoi",
     "UserRole",
     "ProcessingStatus",
     "AuthenticityStatus",

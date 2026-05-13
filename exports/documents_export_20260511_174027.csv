@@ -1,0 +1,19 @@
+Document ID,File Name,Status,Authenticity Status,Authenticity Score,Bank Name,Amount,Check Date,Check Number,Created At
+doc_kq2UxJUTGX6wgBYNb5jMUg,date_not_match_1_5cdd9517.pdf,completed,authentic,0.95,Т-Банк,2000.00,2025-09-06,,2026-05-11 11:59:14
+doc_MNUOZzEeMbH0pwAPYn17gg,date_not_match_2_b0c64bed.pdf,completed,authentic,0.95,Ozon,2000.00,2025-09-06,,2026-05-11 11:59:14
+doc_nZHJDE86_pyCtffttTmduQ,fake_proof_fonts_not_match_1_745c8309.pdf,completed,fake,0.25,Т-Банк,2000.00,2025-09-06,,2026-05-11 11:59:14
+doc_hH68dviNi0gWCUN3mne12g,fake_proof_fonts_not_match_2_544531d4.pdf,completed,fake,0.25,Ozon,2000.00,2025-09-06,,2026-05-11 11:59:14
+doc_Cd4CNsyjBhxH-sYoxuAqag,fake_proof_modified_1_8cd0c347.pdf,completed,fake,0.25,Т-Банк,2000.00,2025-09-06,,2026-05-11 11:59:14
+doc_VBaLUN0kqJ3mbrK3ygpfNA,fake_proof_modified_2_e0cfa37f.pdf,completed,fake,0.25,Ozon,2000.00,2025-09-06,,2026-05-11 11:59:14
+doc_1etwt2rlRpyYVYMDe36Abg,fake_proof_wrong_logo_position_1_9bd7387c.pdf,completed,fake,0.25,Т-Банк,2000.00,2025-09-06,,2026-05-11 11:59:14
+doc_RFQ1Mwf2qKEvzpiP3Yz9MA,fake_proof_wrong_logo_position_2_2123de21.pdf,completed,fake,0.25,Ozon,2000.00,2025-09-06,,2026-05-11 11:59:14
+doc_LYzFKTIVfhaYIqYyQOMP1A,incorrect_1_440780ad.pdf,completed,fake,0.15,,,,,2026-05-11 11:59:15
+doc_LJ2s_On9MvLHVqGMtI303A,incorrect_2_56ad694c.pdf,completed,fake,0.15,,,,,2026-05-11 11:59:15
+doc_0aYllX6wxje_jqTAnfeZ0Q,ml_high_fake_risk_1_a8d78132.pdf,completed,fake,0.25,Т-Банк,2000.00,2025-09-06,,2026-05-11 11:59:15
+doc_8OaDewsHlHe5x3YEErmD_A,ml_high_fake_risk_2_3c271574.pdf,completed,fake,0.25,Ozon,2000.00,2025-09-06,,2026-05-11 11:59:15
+doc_YShkpzA0c-ImCjJLTRLoEg,proof_exists_1_fa7e530a.pdf,completed,authentic,0.95,Т-Банк,2000.00,2025-09-06,,2026-05-11 11:59:16
+doc_7sN26GTNLDVejo5Zvamhbw,proof_exists_2_59385ef7.pdf,completed,authentic,0.95,Ozon,2000.00,2025-09-06,,2026-05-11 11:59:16
+doc_KH9Z6YkCg6IOUvi32F9RJg,wrong_bytes_1_56515f03.pdf,completed,authentic,0.95,Т-Банк,2000.00,2025-09-06,,2026-05-11 11:59:16
+doc_Ujgm2An6wFrGBf38sRagpw,wrong_bytes_2_59a5ae57.pdf,completed,authentic,0.95,Ozon,2000.00,2025-09-06,,2026-05-11 11:59:17
+doc_xQWqxA6-cbiw41wvriSZeA,wrong_status_1_2c0268ef.pdf,completed,authentic,0.95,Т-Банк,2000.00,2025-09-06,,2026-05-11 11:59:19
+doc_MEWCh-NAMQYBlV2hymIttQ,wrong_status_2_d3c2b725.pdf,completed,authentic,0.95,Ozon,2000.00,2025-09-06,,2026-05-11 11:59:21

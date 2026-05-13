@@ -239,6 +239,14 @@ Smoke checklist:
 - Telegram-бот (команды, доступ, интеграция): `docs/architecture/TELEGRAM_BOT_ARCHITECTURE.md`
 - Обучение visual-модели и quality gate: `docs/training/VISION_RECEIPTS.md`
 
+### Тепловые карты (explainability) после обновления формата
+
+Overlay хранится как PNG **RGBA** (маска внимания без «запечённого» текста документа); в `explainability_data` выставляется `heatmap_overlay_version: 5` (в т.ч. синяя печать по растру, плюс логика v4). Чтобы пересчитать уже сохранённые документы, выполните полный backfill без `--incremental`:
+
+```bash
+python scripts/backfill_explainability.py
+```
+
 ## Структура проекта
 
 - `src/api` — FastAPI endpoints и orchestration.

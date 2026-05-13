@@ -24,10 +24,11 @@ class FileStorageService:
         self.thumbnails_dir = self.storage_root / "thumbnails"
         self.temp_dir = self.storage_root / "temp"
         self.quarantine_dir = self.storage_root / "quarantine"
+        self.reference_receipts_dir = self.storage_root / "reference_receipts"
         
         # Создание директорий
         for dir_path in [self.documents_dir, self.thumbnails_dir, 
-                         self.temp_dir, self.quarantine_dir]:
+                         self.temp_dir, self.quarantine_dir, self.reference_receipts_dir]:
             dir_path.mkdir(parents=True, exist_ok=True)
     
     def get_document_path(
@@ -214,4 +215,17 @@ class FileStorageService:
             Размер файла в байтах
         """
         return file_path.stat().st_size if file_path.exists() else 0
+
+    def get_reference_template_dir(self, template_id: int) -> Path:
+        """Директория файлов эталона (относительно storage_root)."""
+        d = self.reference_receipts_dir / str(int(template_id))
+        d.mkdir(parents=True, exist_ok=True)
+        return d
+
+    def reference_template_storage_key(self, template_id: int) -> str:
+        """Ключ внутри storage_root (как в БД)."""
+        return f"reference_receipts/{int(template_id)}/source.pdf"
+
+    def get_reference_template_pdf_path(self, template_id: int) -> Path:
+        return self.get_reference_template_dir(template_id) / "source.pdf"
 

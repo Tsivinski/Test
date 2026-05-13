@@ -37,8 +37,16 @@ class WebSocketService {
   private reconnectDelay = 2000;
   /** Токен активного (или последнего) соединения — при смене access token нужен переподключение. */
   private activeToken: string | null = null;
+  private intentionalClose = false;
+  private readonly debug = process.env.NODE_ENV !== 'production';
 
   connect(token: string) {
+    this.intentionalClose = false;
+    if (this.reconnectTimeout) {
+      clearTimeout(this.reconnectTimeout);
+      this.reconnectTimeout = null;
+    }
+
     if (
       this.ws &&
       (this.ws.readyState === WebSocket.OPEN || this.ws.readyState === WebSocket.CONNECTING)
@@ -62,7 +70,9 @@ class WebSocketService {
       this.ws = new WebSocket(wsUrl);
 
       this.ws.onopen = () => {
-        console.log('WebSocket connected');
+        if (this.debug) {
+          console.log('WebSocket connected');
+        }
         this.reconnectAttempts = 0;
       };
 
@@ -76,11 +86,18 @@ class WebSocketService {
       };
 
       this.ws.onerror = (error) => {
-        console.error('WebSocket error:', error);
+        if (this.debug) {
+          console.error('WebSocket error:', error);
+        }
       };
 
-      this.ws.onclose = () => {
-        console.log('WebSocket disconnected');
+      this.ws.onclose = (event) => {
+        if (this.debug) {
+          console.log('WebSocket disconnected', event.code, event.reason || '');
+        }
+        if (this.intentionalClose || event.code === 1000) {
+          return;
+        }
         this.attemptReconnect(token);
       };
     } catch (error) {
@@ -89,6 +106,7 @@ class WebSocketService {
   }
 
   disconnect() {
+    this.intentionalClose = true;
     if (this.reconnectTimeout) {
       clearTimeout(this.reconnectTimeout);
       this.reconnectTimeout = null;
@@ -109,6 +127,9 @@ class WebSocketService {
   }
 
   private attemptReconnect(token: string) {
+    if (this.intentionalClose) {
+      return;
+    }
     if (this.reconnectAttempts >= this.maxReconnectAttempts) {
       console.error('Max reconnect attempts reached');
       return;
@@ -117,15 +138,20 @@ class WebSocketService {
     this.reconnectAttempts++;
     const delay = this.reconnectDelay * Math.pow(2, this.reconnectAttempts - 1);
 
-    console.log(`Attempting to reconnect in ${delay}ms (attempt ${this.reconnectAttempts})`);
+    if (this.debug) {
+      console.log(`Attempting to reconnect in ${delay}ms (attempt ${this.reconnectAttempts})`);
+    }
 
     this.reconnectTimeout = setTimeout(() => {
+      this.reconnectTimeout = null;
       this.connect(token);
     }, delay);
   }
 
   private handleMessage(message: WebSocketMessage) {
-    console.log('Received WebSocket message:', message);
+    if (this.debug) {
+      console.log('Received WebSocket message:', message);
+    }
     this.messageHandlers.forEach((handler) => {
       try {
         handler(message);

@@ -17,6 +17,45 @@ import { Upload } from './Upload';
 import { DocumentThumbnail } from '../components/common/DocumentThumbnail';
 import './Documents.css';
 
+const PRIMARY_VERDICT_OPTIONS = [
+  'PROOF_EXISTS',
+  'INCORRECT',
+  'WRONG_STATUS',
+  'DATE_NOT_MATCH',
+  'UNKNOWN_FILE',
+  'UNKNOWN_PRODUCER',
+  'WRONG_BYTES',
+  'FAKE_PROOF',
+  'FAKE_PROOF_WRONG_METADATA',
+  'FAKE_PROOF_MODIFIED',
+  'FAKE_PROOF_FONTS_NOT_MATCH',
+  'FAKE_PROOF_WRONG_LOGO_POSITION',
+  'ML_HIGH_FAKE_RISK',
+];
+
+const PRIMARY_VERDICT_LABELS: Record<string, string> = {
+  PROOF_EXISTS: 'Дубликат чека',
+  INCORRECT: 'Не похож на чек',
+  WRONG_STATUS: 'Неверный статус операции',
+  DATE_NOT_MATCH: 'Подозрительная дата/время',
+  UNKNOWN_FILE: 'Неизвестный формат',
+  UNKNOWN_PRODUCER: 'Нетипичный producer',
+  WRONG_BYTES: 'Аномалии структуры файла',
+  FAKE_PROOF: 'Признаки подделки',
+  FAKE_PROOF_WRONG_METADATA: 'Подделка: метаданные',
+  FAKE_PROOF_MODIFIED: 'Подделка: модификация',
+  FAKE_PROOF_FONTS_NOT_MATCH: 'Подделка: шрифты',
+  FAKE_PROOF_WRONG_LOGO_POSITION: 'Подделка: логотип',
+  ML_HIGH_FAKE_RISK: 'Высокий риск по ML',
+};
+
+function verdictLabel(code?: string): string {
+  if (!code) {
+    return '—';
+  }
+  return PRIMARY_VERDICT_LABELS[code] || code;
+}
+
 export const Documents: React.FC = () => {
   const [searchParams, setSearchParams] = useSearchParams();
   const q = searchParams.get('q')?.trim() ?? '';
@@ -46,20 +85,43 @@ export const Documents: React.FC = () => {
   const [total, setTotal] = useState(0);
   const { events } = useRealtimeStore();
 
+  /** Deeplink / браузерная навигация: `?q=` — то же поле, что и «Банк» в фильтрах */
   useEffect(() => {
-    setFilters((prev) => ({
-      ...prev,
-      page: 1,
-      bank_name: q || undefined,
-    }));
+    const urlBank = q || undefined;
+    setFilters((prev) => {
+      if (prev.bank_name === urlBank) {
+        return prev;
+      }
+      return { ...prev, bank_name: urlBank, page: 1 };
+    });
   }, [q]);
+
+  const setBankNameFromInput = (raw: string) => {
+    const trimmed = raw.trim();
+    const nextBank = trimmed || undefined;
+    setFilters((prev) => ({ ...prev, bank_name: nextBank, page: 1 }));
+    setSearchParams(
+      (prev) => {
+        const next = new URLSearchParams(prev);
+        if (trimmed) {
+          next.set('q', trimmed);
+        } else {
+          next.delete('q');
+        }
+        return next;
+      },
+      { replace: true },
+    );
+  };
 
   const loadDocuments = useCallback(async () => {
     setIsLoading(true);
     try {
+      const bank =
+        filters.bank_name?.trim() || q || undefined;
       const params: DocumentFilter = {
         ...filters,
-        bank_name: q || filters.bank_name || undefined,
+        bank_name: bank,
       };
       const response = await api.getDocuments(params);
       setDocuments(response.items || []);
@@ -104,7 +166,11 @@ export const Documents: React.FC = () => {
 
   const handleExport = async (format: 'csv' | 'excel' | 'json') => {
     try {
-      const blob = await api.exportDocuments(format, filters);
+      const exportParams: DocumentFilter = {
+        ...filters,
+        bank_name: filters.bank_name?.trim() || q || undefined,
+      };
+      const blob = await api.exportDocuments(format, exportParams);
       const url = window.URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
@@ -175,27 +241,17 @@ export const Documents: React.FC = () => {
       <div className="filters-section card">
         <div className="filters-grid">
           <div className="filter-group">
-            <label className="label">Поиск по банку</label>
+            <label className="label" htmlFor="documents-bank-filter">
+              Банк
+            </label>
             <input
+              id="documents-bank-filter"
               type="search"
               className="input"
-              value={q}
-              onChange={(e) => {
-                const v = e.target.value;
-                setSearchParams(
-                  (prev) => {
-                    const next = new URLSearchParams(prev);
-                    if (v.trim()) {
-                      next.set('q', v.trim());
-                    } else {
-                      next.delete('q');
-                    }
-                    return next;
-                  },
-                  { replace: true },
-                );
-              }}
-              placeholder="Название банка (быстрый поиск)"
+              value={filters.bank_name ?? ''}
+              onChange={(e) => setBankNameFromInput(e.target.value)}
+              placeholder="Название банка"
+              autoComplete="off"
             />
           </div>
           <div className="filter-group">
@@ -230,14 +286,21 @@ export const Documents: React.FC = () => {
           </div>
 
           <div className="filter-group">
-            <label className="label">Банк</label>
-            <input
-              type="text"
+            <label className="label">Вердикт</label>
+            <select
               className="input"
-              value={filters.bank_name || ''}
-              onChange={(e) => setFilters({ ...filters, bank_name: e.target.value || undefined })}
-              placeholder="Название банка"
-            />
+              value={filters.primary_verdict || ''}
+              onChange={(e) =>
+                setFilters({ ...filters, primary_verdict: e.target.value || undefined, page: 1 })
+              }
+            >
+              <option value="">Все</option>
+              {PRIMARY_VERDICT_OPTIONS.map((code) => (
+                <option key={code} value={code}>
+                  {verdictLabel(code)}
+                </option>
+              ))}
+            </select>
           </div>
         </div>
       </div>
@@ -294,6 +357,11 @@ export const Documents: React.FC = () => {
                   {doc.authenticity_score !== undefined && (
                     <div className="document-detail">
                       <strong>Оценка:</strong> {(doc.authenticity_score * 100).toFixed(1)}%
+                    </div>
+                  )}
+                  {doc.primary_verdict && (
+                    <div className="document-detail">
+                      <strong>Вердикт:</strong> {verdictLabel(doc.primary_verdict)}
                     </div>
                   )}
 

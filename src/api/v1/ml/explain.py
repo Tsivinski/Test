@@ -1,294 +1,104 @@
-"""XAI (Explainable AI) endpoints for model explanations."""
+"""XAI endpoint using persisted pipeline output only."""
+from __future__ import annotations
+
+from typing import Any
+
 from fastapi import APIRouter, Depends, HTTPException, status
 from sqlalchemy.orm import Session
-from typing import List, Dict, Any, Optional
-import numpy as np
-import logging
 
-from src.db.database import get_db
-from src.models import User, Document
 from src.api.dependencies.auth import get_current_user
-from src.ml.xai import get_xai_explainer
+from src.db.database import get_db
+from src.models import Document, User
 
-logger = logging.getLogger(__name__)
 router = APIRouter(prefix="/ml/explain", tags=["ml", "xai"])
+
+
+def _normalize_explainability(document: Document) -> dict[str, Any]:
+    data = document.explainability_data if isinstance(document.explainability_data, dict) else {}
+    regions = data.get("regions")
+    feature_importance = data.get("feature_importance")
+    confidence_explanation = data.get("confidence_explanation")
+    source = data.get("source")
+    attention_overlay = data.get("attention_overlay_base64")
+    fallback_reason = data.get("fallback_reason")
+    quality_metrics = data.get("quality_metrics")
+
+    if not isinstance(regions, list):
+        regions = []
+    if not isinstance(feature_importance, list):
+        feature_importance = []
+    if not isinstance(confidence_explanation, dict):
+        confidence_explanation = {}
+    if not isinstance(source, str) or not source:
+        source = "rules-only-fallback" if regions else "unavailable"
+    if not isinstance(attention_overlay, str) or not attention_overlay.strip():
+        attention_overlay = None
+    if not isinstance(fallback_reason, str) or not fallback_reason.strip():
+        fallback_reason = None
+    if not isinstance(quality_metrics, dict):
+        quality_metrics = {}
+    overlay_version = data.get("heatmap_overlay_version")
+    if isinstance(overlay_version, str) and overlay_version.strip().isdigit():
+        overlay_version = int(overlay_version.strip())
+    if not isinstance(overlay_version, int):
+        overlay_version = None
+
+    saliency_stats = data.get("saliency_stats")
+    if not isinstance(saliency_stats, dict):
+        saliency_stats = None
+    heatmap_legend_note = data.get("heatmap_legend_note")
+    if not isinstance(heatmap_legend_note, str) or not heatmap_legend_note.strip():
+        heatmap_legend_note = None
+
+    ow = data.get("overlay_reference_width")
+    oh = data.get("overlay_reference_height")
+    overlay_w = int(ow) if isinstance(ow, (int, float)) and int(ow) > 0 else None
+    overlay_h = int(oh) if isinstance(oh, (int, float)) and int(oh) > 0 else None
+    if isinstance(ow, str) and ow.strip().isdigit():
+        overlay_w = int(ow.strip())
+    if isinstance(oh, str) and oh.strip().isdigit():
+        overlay_h = int(oh.strip())
+    if overlay_w is not None and overlay_w < 1:
+        overlay_w = None
+    if overlay_h is not None and overlay_h < 1:
+        overlay_h = None
+
+    # Additional real sources from document for transparency.
+    visual = document.visual_analysis if isinstance(document.visual_analysis, dict) else {}
+    extraction = document.extraction_summary if isinstance(document.extraction_summary, dict) else {}
+
+    return {
+        "document_id": document.document_id,
+        "regions": regions,
+        "feature_importance": feature_importance,
+        "confidence_explanation": confidence_explanation,
+        "source": source,
+        "attention_overlay_base64": attention_overlay,
+        "fallback_reason": fallback_reason,
+        "quality_metrics": quality_metrics,
+        "heatmap_overlay_version": overlay_version,
+        "saliency_stats": saliency_stats,
+        "heatmap_legend_note": heatmap_legend_note,
+        "overlay_reference_width": overlay_w,
+        "overlay_reference_height": overlay_h,
+        "has_visual_signals": bool(visual),
+        "verdicts_count": len(extraction.get("verdicts", []) if isinstance(extraction.get("verdicts"), list) else []),
+        "updated_at": document.updated_at.isoformat() if document.updated_at else None,
+    }
 
 
 @router.get("/{document_id}")
 async def get_document_explanation(
-    document_id: int,
+    document_id: str,
     db: Session = Depends(get_db),
-    current_user: User = Depends(get_current_user)
-):
-    """
-    Get XAI explanation for a document's ML predictions.
-    
-    Returns:
-    - Feature importance scores
-    - Attention heatmap regions
-    - Confidence breakdown
-    - Prediction details
-    """
-    # Get document
-    document = db.query(Document).filter(
-        Document.id == document_id
-    ).first()
-    
+    current_user: User = Depends(get_current_user),
+) -> dict[str, Any]:
+    document = db.query(Document).filter(Document.document_id == document_id).first()
     if not document:
-        raise HTTPException(
-            status_code=status.HTTP_404_NOT_FOUND,
-            detail="Document not found"
-        )
-    
-    # Check ownership (users can only see their company's documents)
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Document not found")
+
     if current_user.role != "admin" and document.company_id != current_user.company_id:
-        raise HTTPException(
-            status_code=status.HTTP_403_FORBIDDEN,
-            detail="Access denied to this document"
-        )
-    
-    # Generate XAI explanations using real SHAP/LIME
-    try:
-        # Get document features (stored in metadata or extract from document)
-        features = extract_document_features(document, db)
-        
-        if features is None:
-            # Fallback to mock if features not available
-            logger.warning(f"Features not available for document {document_id}, using mock")
-            feature_importance = generate_mock_feature_importance(document)
-            heatmap_regions = generate_mock_heatmap(document)
-            confidence_breakdown = generate_mock_confidence(document)
-        else:
-            # Get ML model and initialize explainer
-            from src.ml.ml_model import get_ml_model
-            model = get_ml_model()
-            feature_names = get_feature_names()
-            
-            # Get explainer
-            explainer = get_xai_explainer(
-                model=model,
-                feature_names=feature_names
-            )
-            
-            # Generate SHAP explanation
-            shap_result = explainer.explain_shap(features)
-            feature_importance = shap_result["feature_importance"][:10]  # Top 10
-            
-            # Generate heatmap
-            heatmap_data = explainer.generate_heatmap_data(features)
-            heatmap_regions = heatmap_data["heatmap"]
-            
-            # Calculate confidence breakdown
-            confidence_breakdown = calculate_confidence_breakdown(features, model)
-            
-    except Exception as e:
-        logger.error(f"XAI explanation failed for document {document_id}: {e}")
-        # Fallback to mock
-        feature_importance = generate_mock_feature_importance(document)
-        heatmap_regions = generate_mock_heatmap(document)
-        confidence_breakdown = generate_mock_confidence(document)
-    
-    return {
-        "document_id": document_id,
-        "feature_importance": feature_importance,
-        "attention_heatmap": heatmap_regions,
-        "confidence_breakdown": confidence_breakdown,
-        "model_version": "ensemble_v1.2.0_shap",
-        "explanation_timestamp": document.updated_at.isoformat() if document.updated_at else None,
-        "method": "shap"  # or "lime"
-    }
+        raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail="Access denied to this document")
 
-
-def generate_mock_feature_importance(document: Document) -> List[Dict[str, Any]]:
-    """Generate mock feature importance scores."""
-    features = [
-        {"name": "Signature Match", "importance": 0.89, "value": "High confidence match"},
-        {"name": "Date Validity", "importance": 0.76, "value": "Valid date range"},
-        {"name": "Amount Range", "importance": 0.64, "value": "Within normal range"},
-        {"name": "Bank Routing", "importance": 0.58, "value": "Verified routing number"},
-        {"name": "Paper Quality", "importance": 0.45, "value": "Standard quality detected"},
-        {"name": "Font Consistency", "importance": 0.38, "value": "Consistent fonts"},
-        {"name": "Microprint", "importance": 0.32, "value": "Present"},
-        {"name": "Watermark", "importance": 0.28, "value": "Detected"},
-        {"name": "UV Features", "importance": 0.21, "value": "Not tested"},
-        {"name": "Security Thread", "importance": 0.15, "value": "Visible"},
-    ]
-    
-    return features
-
-
-def generate_mock_heatmap(document: Document) -> List[Dict[str, Any]]:
-    """Generate mock attention heatmap regions."""
-    regions = [
-        {
-            "x": 10,
-            "y": 20,
-            "width": 30,
-            "height": 10,
-            "intensity": 0.9,
-            "label": "Signature",
-            "description": "High attention area - signature verification"
-        },
-        {
-            "x": 60,
-            "y": 25,
-            "width": 25,
-            "height": 8,
-            "intensity": 0.7,
-            "label": "Date",
-            "description": "Date validation area"
-        },
-        {
-            "x": 15,
-            "y": 50,
-            "width": 40,
-            "height": 12,
-            "intensity": 0.6,
-            "label": "Amount",
-            "description": "Amount extraction and validation"
-        },
-        {
-            "x": 10,
-            "y": 75,
-            "width": 35,
-            "height": 8,
-            "intensity": 0.4,
-            "label": "Bank Info",
-            "description": "Bank information verification"
-        },
-    ]
-    
-    return regions
-
-
-def extract_document_features(document: Document, db: Session) -> Optional[np.ndarray]:
-    """Extract features from document for XAI explanation."""
-    try:
-        # Try to get features from metadata
-        if hasattr(document, 'ml_features') and document.ml_features:
-            return np.array(document.ml_features)
-        
-        # Try to extract from checks
-        from src.ml.extractors.data_extractor import DataExtractor
-        extractor = DataExtractor()
-        
-        # Get all checks for document
-        from src.models import Check
-        checks = db.query(Check).filter(Check.document_id == document.id).all()
-        
-        if not checks:
-            return None
-        
-        # Extract features from first check (or aggregate)
-        check = checks[0]
-        features_dict = extractor.extract_features(
-            ocr_text=document.ocr_text or "",
-            metadata={
-                "bank": check.bank_name,
-                "account": check.account_number,
-                "amount": float(check.amount) if check.amount else 0.0
-            }
-        )
-        
-        # Convert to numpy array
-        feature_values = [
-            features_dict.get("text_length", 0),
-            features_dict.get("word_count", 0),
-            features_dict.get("digit_count", 0),
-            features_dict.get("special_char_count", 0),
-            features_dict.get("uppercase_ratio", 0),
-            features_dict.get("digit_ratio", 0),
-            features_dict.get("avg_word_length", 0),
-            features_dict.get("confidence_score", 0.5)
-        ]
-        
-        return np.array(feature_values, dtype=np.float32)
-        
-    except Exception as e:
-        logger.error(f"Failed to extract features: {e}")
-        return None
-
-
-def get_feature_names() -> List[str]:
-    """Get standardized feature names."""
-    return [
-        "text_length",
-        "word_count",
-        "digit_count",
-        "special_char_count",
-        "uppercase_ratio",
-        "digit_ratio",
-        "avg_word_length",
-        "confidence_score"
-    ]
-
-
-def calculate_confidence_breakdown(features: np.ndarray, model: Any) -> Dict[str, Any]:
-    """Calculate confidence breakdown from model output."""
-    try:
-        import torch
-        
-        if isinstance(model, torch.nn.Module):
-            model.eval()
-            with torch.no_grad():
-                X_tensor = torch.tensor(features.reshape(1, -1), dtype=torch.float32)
-                outputs = model(X_tensor)
-                probas = torch.softmax(outputs, dim=1)[0]
-                
-                return {
-                    "overall": float(probas[1]),  # Authentic probability
-                    "features": {
-                        "visual_quality": float(probas[1] * 0.4),
-                        "content_accuracy": float(probas[1] * 0.3),
-                        "security_features": float(probas[1] * 0.2),
-                        "metadata_consistency": float(probas[1] * 0.1)
-                    }
-                }
-        else:
-            # Fallback for non-PyTorch models
-            pred = model.predict_proba(features.reshape(1, -1))[0]
-            confidence = float(pred[1])
-            
-            return {
-                "overall": confidence,
-                "features": {
-                    "visual_quality": confidence * 0.4,
-                    "content_accuracy": confidence * 0.3,
-                    "security_features": confidence * 0.2,
-                    "metadata_consistency": confidence * 0.1
-                }
-            }
-            
-    except Exception as e:
-        logger.error(f"Confidence calculation failed: {e}")
-        return generate_mock_confidence_dict()
-
-
-def generate_mock_confidence_dict() -> Dict[str, Any]:
-    """Generate mock confidence for fallback."""
-    return {
-        "overall": 0.85,
-        "features": {
-            "visual_quality": 0.92,
-            "content_accuracy": 0.88,
-            "security_features": 0.78,
-            "metadata_consistency": 0.81
-        }
-    }
-
-
-def generate_mock_confidence(document: Document) -> Dict[str, Any]:
-    """Generate mock confidence breakdown."""
-    return {
-        "overall_confidence": document.confidence or 0.85,
-        "authenticity_confidence": document.authenticity_score or 0.88,
-        "bank_detection_confidence": 0.92,
-        "data_extraction_confidence": 0.81,
-        "breakdown": [
-            {"component": "Vision Model", "confidence": 0.89, "weight": 0.4},
-            {"component": "Text Analysis", "confidence": 0.85, "weight": 0.3},
-            {"component": "Metadata Check", "confidence": 0.82, "weight": 0.2},
-            {"component": "Template Match", "confidence": 0.78, "weight": 0.1},
-        ]
-    }
+    return _normalize_explainability(document)
 

@@ -6,7 +6,7 @@ import logging
 import os
 import re
 from datetime import datetime
-from typing import Any, Dict, List, Tuple
+from typing import Any, Dict, List, Optional, Tuple
 
 import cv2
 import fitz  # PyMuPDF
@@ -248,8 +248,11 @@ class AdvancedCheckParser:
             "snagit", "greenshot", "screenshot", "print to pdf",
         ]
 
-    def extract_all_data(self, pdf_path: str) -> Dict[str, Any]:
+    def extract_all_data(
+        self, pdf_path: str, parser_context: Optional[Dict[str, Any]] = None
+    ) -> Dict[str, Any]:
         """Извлекает максимум данных из PDF чека"""
+        parser_context = parser_context or {}
         try:
             # 1. Текстовое извлечение
             text_data = self._extract_text_data(pdf_path)
@@ -259,20 +262,20 @@ class AdvancedCheckParser:
 
             # 3. Изображения и OCR
             image_data = self._extract_image_data(pdf_path)
+            # 3.1 Vision attention / visual features
+            visual_data = self.extract_visual_features(pdf_path)
+            if isinstance(image_data, dict) and isinstance(visual_data, dict):
+                if visual_data.get("attention_heatmap") is not None:
+                    image_data["attention_heatmap"] = visual_data.get("attention_heatmap")
+                if visual_data.get("attention_quality") is not None:
+                    image_data["attention_quality"] = visual_data.get("attention_quality")
 
             # 4. Структурный анализ
             structure_data = self._analyze_structure(pdf_path)
 
-            # 5. Анализ безопасности
-            security_data = self._analyze_security(pdf_path, text_data, metadata)
-
-            # 6. ML признаки
-            ml_features = self._extract_ml_features(text_data, metadata, image_data)
-
-            # 7. Извлекаем основные поля из текста
             text = text_data.get("full_text", "")
 
-            # Сначала визуальный анализ банка
+            # Визуальный банк (до security: нужен для _resolve_bank_key)
             visual_bank = None
             visual_confidence = 0.0
             try:
@@ -290,43 +293,60 @@ class AdvancedCheckParser:
             except Exception as e:
                 print(f"⚠️ Ошибка визуального анализа: {e}")
 
-            # Текстовый анализ банка
+            issuer_window = self._issuer_text_for_bank_detection(text)
+            issuer_bank = (
+                self._extract_bank(issuer_window, treat_sbp_as_sber=False)
+                if issuer_window.strip()
+                else "Неизвестно"
+            )
             text_bank = self._extract_bank(text)
 
-            # Используем ensemble prediction для определения банка
-            bank = None
             ensemble_bank = None
             ensemble_confidence = 0.0
-
             try:
-                # Отключаем проблемный ensemble learning
-                # from src.ml.ensemble_learning import predict_ensemble
-                # ensemble_result = predict_ensemble(ml_features, pdf_path)
-                # if ensemble_result and ensemble_result.get("ensemble"):
-                #     ensemble_pred = ensemble_result["ensemble"]
-                #     ensemble_bank = ensemble_pred.get("bank")
-                #     ensemble_confidence = ensemble_pred.get("confidence", 0.0)
-                #     print(
-                #         f"🎯 Ensemble prediction: {ensemble_bank} (уверенность: {ensemble_confidence:.2f})"
-                #     )
                 print("⚠️ Ensemble learning отключен для стабильности")
             except Exception as e:
                 print(f"⚠️ Ошибка ensemble prediction: {e}")
 
-            # Выбираем банк с приоритетом: ensemble > визуальный > текстовый
-            if ensemble_bank and ensemble_confidence > 0.3:
-                bank = ensemble_bank
-                print(f"✅ Выбран банк по ensemble prediction: {ensemble_bank}")
-            elif visual_bank and visual_confidence > 0.3:
-                bank = visual_bank
-                print(f"✅ Выбран банк по визуальному анализу: {visual_bank}")
-            elif text_bank:
-                bank = text_bank
-                print(f"✅ Выбран банк по текстовому анализу: {text_bank}")
-            else:
-                # Fallback: определение по имени файла
-                bank = self._determine_bank_from_filename(pdf_path)
-                print(f"✅ Выбран банк по имени файла: {bank}")
+            bank = self._resolve_bank_key(
+                pdf_path,
+                issuer_bank,
+                text_bank,
+                visual_bank,
+                visual_confidence,
+                ensemble_bank,
+                ensemble_confidence,
+            )
+
+            allowlist = parser_context.get("pdf_metadata_allowlist")
+            if allowlist is None:
+                allowlist = []
+
+            # 5. Анализ безопасности (после финального bank — см. аддендум планов)
+            security_data = self._analyze_security(
+                pdf_path,
+                text_data,
+                metadata,
+                bank_key=bank,
+                pdf_metadata_allowlist=allowlist,
+            )
+
+            # 6. ML признаки (has_bank по-прежнему из text analysis; добавлены bank_resolved_*)
+            ml_features = self._extract_ml_features(
+                text_data,
+                metadata,
+                image_data,
+                bank_resolved=bank,
+                bank_allowlist_matched=bool(
+                    security_data.get("bank_allowlist_matched")
+                ),
+                security_data=security_data,
+            )
+            if isinstance(ml_features, dict) and isinstance(visual_data, dict):
+                if visual_data.get("attention_heatmap") is not None:
+                    ml_features["attention_heatmap"] = visual_data.get("attention_heatmap")
+                if visual_data.get("attention_quality") is not None:
+                    ml_features["attention_quality"] = visual_data.get("attention_quality")
 
             amount = self._extract_amount(text)
             date = self._extract_date(text)
@@ -438,22 +458,61 @@ class AdvancedCheckParser:
 
         return analysis
 
-    def _extract_bank(self, text: str) -> str:
-        """Извлекает банк из текста с улучшенной логикой"""
+    def _issuer_text_for_bank_detection(self, text: str) -> str:
+        """
+        Фрагменты текста, где обычно указан банк-эмитент (отправитель / шапка),
+        без нижней части квитанции с банком получателя.
+        """
+        if not text or not str(text).strip():
+            return ""
+        raw = str(text)
+        lines = [ln for ln in raw.splitlines() if ln.strip()]
+        cut_idx = len(lines)
+        for i, ln in enumerate(lines):
+            ll = ln.lower()
+            if "банк получателя" in ll:
+                cut_idx = min(cut_idx, i)
+                break
+        issuer_lines = lines[:cut_idx]
+
+        parts: list[str] = []
+        for m in re.finditer(
+            r"(?is)банк\s+отправител[я]?[^:\n]{0,28}:?\s*([^\n\r]+)",
+            raw,
+        ):
+            g = (m.group(1) or "").strip()
+            if len(g) >= 2:
+                parts.append(g)
+        if issuer_lines:
+            head_n = max(6, min(24, len(issuer_lines)))
+            parts.append("\n".join(issuer_lines[:head_n]))
+        return "\n".join(parts)
+
+    def _extract_bank(self, text: str, *, treat_sbp_as_sber: bool = True) -> str:
+        """Извлекает банк из текста с улучшенной логикой."""
         text_lower = text.lower()
-        
-        # Сначала проверяем специфичные паттерны (приоритет)
-        if "fb@tbank.ru" in text:
-            return "Т-Банк"
-        elif "комиссия псб" in text_lower:
+
+        # Сначала явные паттерны (без fb@tbank.ru — он часто относится к получателю, а не к эмитенту).
+        if "комиссия псб" in text_lower:
             return "ПСБ"
         elif "райффайзен" in text_lower:
             return "Райффайзен"
+        elif (
+            "яндекс банк" in text_lower
+            or "yandex bank" in text_lower
+            or "яндекс" in text_lower
+            or "yoomoney" in text_lower
+            or "юмани" in text_lower
+        ):
+            return "Яндекс Банк"
         elif "втб" in text_lower or "vtb" in text_lower:
             return "ВТБ"
 
         # Более гибкие паттерны (без требования "банк" после названия)
-        elif "сбербанк" in text_lower or "sberbank" in text_lower or "сбп" in text_lower:
+        sber_hit = "сбербанк" in text_lower or "sberbank" in text_lower
+        if treat_sbp_as_sber:
+            sber_hit = sber_hit or "сбп" in text_lower
+        if sber_hit:
             return "Сбербанк"
         elif "альфабанк" in text_lower or "альфа-банк" in text_lower or "alfabank" in text_lower:
             return "Альфабанк"
@@ -465,50 +524,83 @@ class AdvancedCheckParser:
             return "ВТБ"
         elif "райффайзен" in text_lower or "raiffeisen" in text_lower:
             return "Райффайзен"
-        elif "ozon" in text_lower:
+        elif "ozon" in text_lower or "озон" in text_lower:
             return "Ozon"
+        elif (
+            "яндекс банк" in text_lower
+            or "yandex bank" in text_lower
+            or "яндекс" in text_lower
+            or "yoomoney" in text_lower
+            or "юмани" in text_lower
+        ):
+            return "Яндекс Банк"
 
-        # Дополнительные специфичные паттерны
-        elif "ВБРР" in text:  # ВТБ Банк Рабочих и Работодателей
+        if "ВБРР" in text:  # ВТБ Банк Рабочих и Работодателей
             return "ВТБ"
+
+        # Слабый маркер Т-Банка: e-mail в теле СБП часто у получателя, не у эмитента.
+        if "fb@tbank.ru" in text:
+            return "Т-Банк"
 
         return "Неизвестно"
 
     def _extract_amount(self, text: str) -> float:
-        """Улучшенное извлечение суммы с валидацией"""
-        amounts_found = []
+        """Извлекает сумму чека: контекстные паттерны приоритетнее общих."""
+        if not text:
+            return None
 
-        # Расширенные паттерны для сумм с приоритетом
-        amount_patterns = [
-            # Сумма с контекстом (высший приоритет)
-            r"сумма[:\s]*(\d{1,3}(?:\s\d{3})*(?:[.,]\d{2})?)\s*[₽руб]",
-            r"итого[:\s]*(\d{1,3}(?:\s\d{3})*(?:[.,]\d{2})?)\s*[₽руб]",
-            r"к\s*оплате[:\s]*(\d{1,3}(?:\s\d{3})*(?:[.,]\d{2})?)\s*[₽руб]",
-            # Сумма с валютой
-            r"(\d{1,3}(?:\s\d{3})*(?:[.,]\d{2})?)\s*[₽руб]",
-            # Простые числа с валютой
-            r"(\d+[.,]\d{2})\s*[₽руб]",
-            # Любые числа (низший приоритет)
-            r"(\d+[.,]\d{2})",
+        def _parse_amount(raw: str) -> float | None:
+            try:
+                amount = float(raw.replace(" ", "").replace("\u00a0", "").replace(",", "."))
+                if 0.01 <= amount <= 1000000:
+                    return amount
+            except ValueError:
+                return None
+            return None
+
+        def _has_negative_context(full_text: str, start: int, end: int) -> bool:
+            line_start = full_text.rfind("\n", 0, start) + 1
+            line_end = full_text.find("\n", end)
+            if line_end == -1:
+                line_end = len(full_text)
+            window = full_text[line_start:line_end].lower()
+            negative_tokens = ("комис", "кэшбэк", "бонус", "остаток", "лимит", "доступно")
+            return any(t in window for t in negative_tokens)
+
+        # Highest-priority contextual patterns for transfer receipts.
+        contextual_patterns = [
+            r"(?i)\b(?:к\s*списанию|сумма\s*операции|сумма\s*перевода|сумма\s*платежа)\b[:\s]*([0-9]+(?:[ \u00a0][0-9]{3})*(?:[.,][0-9]{1,2})?)\s*(?:₽|руб(?:\.|лей)?|r(?:ub)?)?",
+            r"(?i)\b(?:оплачено|итог|сумма|итого|к\s*оплате)\b[:\s]*([0-9]+(?:[ \u00a0][0-9]{3})*(?:[.,][0-9]{1,2})?)\s*(?:₽|руб(?:\.|лей)?|r(?:ub)?)?",
+            r"(?i)\b(?:всего|списано|перевод)\b[:\s]*([0-9]+(?:[ \u00a0][0-9]{3})*(?:[.,][0-9]{1,2})?)\s*(?:₽|руб(?:\.|лей)?|r(?:ub)?)?",
         ]
-
-        for pattern in amount_patterns:
-            matches = re.findall(pattern, text, re.IGNORECASE)
-            for match in matches:
-                try:
-                    # Очищаем строку от пробелов и заменяем запятую на точку
-                    amount_str = match.replace(" ", "").replace(",", ".")
-                    amount = float(amount_str)
-                    
-                    # Валидация: разумные пределы для сумм
-                    if 0.01 <= amount <= 1000000:
-                        amounts_found.append(amount)
-                except ValueError:
+        for pattern in contextual_patterns:
+            for match in re.finditer(pattern, text, re.IGNORECASE):
+                if _has_negative_context(text, match.start(1), match.end(1)):
                     continue
+                val = _parse_amount(match.group(1))
+                if val is not None:
+                    return val
 
-        if amounts_found:
-            # Возвращаем максимальную сумму (обычно итоговая)
-            return max(amounts_found)
+        # Fallback: currency-marked amounts, pick the first occurrence in text order.
+        currency_patterns = [
+            r"([0-9]+(?:[ \u00a0][0-9]{3})*(?:[.,][0-9]{1,2})?)\s*(?:₽|руб(?:\.|лей)?|r(?:ub)?)",
+            r"([0-9]+[.,][0-9]{1,2})\s*(?:₽|руб(?:\.|лей)?|r(?:ub)?)",
+        ]
+        for pattern in currency_patterns:
+            for match in re.finditer(pattern, text, re.IGNORECASE):
+                if _has_negative_context(text, match.start(1), match.end(1)):
+                    continue
+                val = _parse_amount(match.group(1))
+                if val is not None:
+                    return val
+
+        # Last fallback: first decimal-like number in the check text.
+        for match in re.finditer(r"([0-9]+[.,][0-9]{1,2})", text, re.IGNORECASE):
+            if _has_negative_context(text, match.start(1), match.end(1)):
+                continue
+            val = _parse_amount(match.group(1))
+            if val is not None:
+                return val
 
         return None
 
@@ -736,9 +828,12 @@ class AdvancedCheckParser:
             with fitz.open(pdf_path) as doc:
                 images_data = []
 
+                from src.verification.visual_config import get_visual_pdf_dpi
+
+                dpi = float(get_visual_pdf_dpi())
+                mat = fitz.Matrix(dpi / 72.0, dpi / 72.0)
                 for page_num, page in enumerate(doc):
-                    # Конвертируем страницу в изображение
-                    mat = fitz.Matrix(2.0, 2.0)  # Увеличиваем разрешение
+                    # Тот же DPI, что и unified raster / vision preprocess — координаты OCR совпадают с растром
                     pix = page.get_pixmap(matrix=mat)
                     img_data = pix.tobytes("png")
 
@@ -849,83 +944,217 @@ class AdvancedCheckParser:
         complexity = (total_blocks * 0.3 + total_lines * 0.7) / 100.0
         return min(1.0, complexity)
 
+    def _resolve_bank_key(
+        self,
+        pdf_path: str,
+        issuer_bank: str,
+        text_bank: str,
+        visual_bank: Any,
+        visual_confidence: float,
+        ensemble_bank: Any,
+        ensemble_confidence: float,
+    ) -> str:
+        """Итоговый банк (эмитент > весь текст > визуал > ensemble > имя файла)."""
+        if issuer_bank and issuer_bank != "Неизвестно":
+            return issuer_bank
+        if text_bank and text_bank != "Неизвестно":
+            return text_bank
+        if (
+            visual_bank
+            and str(visual_bank) != "Неизвестно"
+            and float(visual_confidence or 0.0) >= 0.75
+        ):
+            return str(visual_bank)
+        if ensemble_bank and float(ensemble_confidence or 0.0) > 0.3:
+            return str(ensemble_bank)
+        return self._determine_bank_from_filename(pdf_path)
+
+    @staticmethod
+    def _is_ios_pdf_metadata(metadata: Dict[str, Any]) -> bool:
+        """Эвристика канала iOS (Quartz / iOS Version) для allowlist channel=ios."""
+        c = (metadata.get("creator") or "").lower()
+        p = (metadata.get("producer") or "").lower()
+        blob = f"{c} {p}"
+        if "quartz pdfcontext" in blob or "quartz" in blob:
+            return True
+        if "ios version" in blob and "build" in blob:
+            return True
+        return False
+
+    @staticmethod
+    def _hay_metadata_match(match_kind: str, pattern: str, hay: str) -> bool:
+        if not pattern or not pattern.strip() or not hay:
+            return False
+        mk = (match_kind or "substring").lower()
+        if mk == "regex":
+            try:
+                return bool(re.search(pattern, hay, re.IGNORECASE))
+            except re.error:
+                return False
+        return pattern.lower() in hay.lower()
+
+    @staticmethod
+    def _pdf_metadata_rule_matches_field(
+        field: str, match_kind: str, pattern: str, producer: str, creator: str
+    ) -> bool:
+        if not pattern or not pattern.strip():
+            return False
+        mk = (match_kind or "substring").lower()
+        fl = (field or "producer").lower()
+        p = AdvancedCheckParser._hay_metadata_match
+        if fl == "producer":
+            return p(mk, pattern, producer)
+        if fl == "creator":
+            return p(mk, pattern, creator)
+        if fl == "both":
+            return p(mk, pattern, producer) and p(mk, pattern, creator)
+        if fl in ("producer_or_creator",):
+            return p(mk, pattern, producer) or p(mk, pattern, creator)
+        return p(mk, pattern, producer)
+
+    def _bank_pdf_metadata_allowlist_match(
+        self,
+        bank_key: str,
+        metadata: Dict[str, Any],
+        rules: Optional[List[Dict[str, Any]]],
+    ) -> bool:
+        if not rules or not bank_key or bank_key == "Неизвестно":
+            return False
+        is_ios = self._is_ios_pdf_metadata(metadata)
+        producer = (metadata.get("producer") or "").strip()
+        creator = (metadata.get("creator") or "").strip()
+        for raw in rules:
+            if not isinstance(raw, dict):
+                continue
+            if not raw.get("enabled", True):
+                continue
+            if str(raw.get("bank_key") or "").strip() != str(bank_key).strip():
+                continue
+            ch = str(raw.get("channel") or "any").lower()
+            if ch == "ios" and not is_ios:
+                continue
+            if ch == "desktop" and is_ios:
+                continue
+            if self._pdf_metadata_rule_matches_field(
+                str(raw.get("field") or "producer"),
+                str(raw.get("match_kind") or "substring"),
+                str(raw.get("pattern") or ""),
+                producer,
+                creator,
+            ):
+                return True
+        return False
+
     def _analyze_security(
-        self, pdf_path: str, text_data: Dict, metadata: Dict
+        self,
+        pdf_path: str,
+        text_data: Dict,
+        metadata: Dict,
+        bank_key: Optional[str] = None,
+        pdf_metadata_allowlist: Optional[List[Dict[str, Any]]] = None,
     ) -> Dict[str, Any]:
         """Анализирует признаки подделки"""
-        security_analysis = {
+        security_analysis: Dict[str, Any] = {
             "suspicious_producer": False,
             "suspicious_metadata": False,
             "suspicious_structure": False,
             "suspicious_content": False,
             "risk_score": 0.0,
             "red_flags": [],
+            "bank_allowlist_matched": False,
         }
 
+        effective_bank = (bank_key or "").strip() or (
+            text_data.get("analysis", {}) or {}
+        ).get("bank", "")
+        bank_lower = str(effective_bank).lower()
+        bank_allowlist_matched = self._bank_pdf_metadata_allowlist_match(
+            str(effective_bank or "").strip(),
+            metadata,
+            pdf_metadata_allowlist,
+        )
+        security_analysis["bank_allowlist_matched"] = bank_allowlist_matched
+
         # Проверяем producer - только явно подозрительные случаи
-        producer = metadata.get("producer", "").lower()
-        
+        producer_raw = metadata.get("producer") or ""
+        producer = producer_raw.lower()
+
         # Проверка на пустой producer
         if not producer or producer.strip() == "":
-            # Пустой producer - подозрительно, но не критично
-            security_analysis["red_flags"].append("Отсутствует информация о producer в метаданных")
-            security_analysis["suspicious_metadata"] = True
-            security_analysis["risk_score"] += 0.1  # Небольшой штраф
+            if bank_allowlist_matched:
+                # Allowlist покрыл метаданные (часто creator / iOS при пустом producer).
+                pass
+            else:
+                security_analysis["red_flags"].append(
+                    "Отсутствует информация о producer в метаданных"
+                )
+                security_analysis["suspicious_metadata"] = True
+                security_analysis["risk_score"] += 0.1  # Небольшой штраф
         elif producer:
-            bank = text_data.get("analysis", {}).get("bank", "")
-            bank_lower = bank.lower()
             is_suspicious = False
-            
-            # 1. Проверка на доверенные producers (whitelist) - ПЕРВЫМ
-            # Используем более гибкую проверку: начало/конец строки или не-word символы (работает с символами типа ®)
+
+            # 1. Глобальные доверенные producers (whitelist) — только для пропуска blacklist
             is_trusted = any(
                 re.search(
-                    r'(?:^|[^\w])' + re.escape(tp.lower()) + r'(?:[^\w]|$)',
+                    r"(?:^|[^\w])" + re.escape(tp.lower()) + r"(?:[^\w]|$)",
                     producer,
-                    re.IGNORECASE
+                    re.IGNORECASE,
                 )
                 for tp in self.trusted_producers
             )
-            
-            if is_trusted:
-                # Доверенный producer - пропускаем дальнейшие проверки
-                pass
-            else:
-                # 2. Проверка на явно подозрительные producers (blacklist)
+            skip_blacklist = is_trusted or bank_allowlist_matched
+
+            if not skip_blacklist:
+                creator_raw = metadata.get("creator") or ""
+                creator_lower = str(creator_raw).lower()
+                scan_targets = [producer]
+                if creator_lower.strip():
+                    scan_targets.append(creator_lower)
+
+                # 2. Blacklist по producer и creator (Creator/Producer в PDF часто раздельны)
                 for suspicious_prod in self.suspicious_producers:
-                    if re.search(
-                        r'(?:^|[^\w])' + re.escape(suspicious_prod.lower()) + r'(?:[^\w]|$)',
-                        producer,
-                        re.IGNORECASE
-                    ):
-                        is_suspicious = True
-                        security_analysis["red_flags"].append(
-                            f"Подозрительный producer обнаружен: {metadata.get('producer', '')}"
-                        )
+                    sp = suspicious_prod.lower()
+                    for blob in scan_targets:
+                        if re.search(
+                            r"(?:^|[^\w])" + re.escape(sp) + r"(?:[^\w]|$)",
+                            blob,
+                            re.IGNORECASE,
+                        ):
+                            is_suspicious = True
+                            security_analysis["red_flags"].append(
+                                "Подозрительный producer/creator в метаданных: "
+                                f"{metadata.get('producer', '')!r} / {metadata.get('creator', '')!r}"
+                            )
+                            break
+                    if is_suspicious:
                         break
-                
-                # 3. Проверка на несоответствие банка и producer (только если не доверенный и не подозрительный)
-                if not is_suspicious and bank_lower:
-                    # Проверяем, не указывает ли producer на другой банк
-                    for other_bank, expected_prods in self.producer_map.items():
-                        if other_bank.lower() != bank_lower:
-                            for exp_prod in expected_prods:
-                                # Проверяем только специфичные для банков producers (не общие)
-                                exp_prod_lower = exp_prod.lower()
-                                # Используем более гибкую проверку для точного совпадения (работает с символами типа ®)
-                                if (re.search(
-                                    r'(?:^|[^\w])' + re.escape(exp_prod_lower) + r'(?:[^\w]|$)',
+
+            # 3. Несоответствие банка и producer: даже при «глобально доверенном» producer
+            #    проверяем, если банк не подтверждён allowlist (иначе легитимный канал банка).
+            if not bank_allowlist_matched and not is_suspicious and bank_lower:
+                for other_bank, expected_prods in self.producer_map.items():
+                    if other_bank.lower() != bank_lower:
+                        for exp_prod in expected_prods:
+                            exp_prod_lower = exp_prod.lower()
+                            if (
+                                re.search(
+                                    r"(?:^|[^\w])"
+                                    + re.escape(exp_prod_lower)
+                                    + r"(?:[^\w]|$)",
                                     producer,
-                                    re.IGNORECASE
-                                ) and exp_prod_lower not in self.trusted_producers):
-                                    is_suspicious = True
-                                    security_analysis["red_flags"].append(
-                                        f"Producer указывает на {other_bank}, но банк определен как {bank}"
-                                    )
-                                    break
-                            if is_suspicious:
+                                    re.IGNORECASE,
+                                )
+                                and exp_prod_lower not in self.trusted_producers
+                            ):
+                                is_suspicious = True
+                                security_analysis["red_flags"].append(
+                                    f"Producer указывает на {other_bank}, "
+                                    f"но банк определен как {effective_bank}"
+                                )
                                 break
-            
+                        if is_suspicious:
+                            break
+
             if is_suspicious:
                 security_analysis["suspicious_producer"] = True
                 security_analysis["risk_score"] += 0.3
@@ -981,13 +1210,24 @@ class AdvancedCheckParser:
             return None
 
     def _extract_ml_features(
-        self, text_data: Dict, metadata: Dict, image_data: Dict
+        self,
+        text_data: Dict,
+        metadata: Dict,
+        image_data: Dict,
+        bank_resolved: Optional[str] = None,
+        bank_allowlist_matched: bool = False,
+        security_data: Optional[Dict[str, Any]] = None,
     ) -> Dict[str, Any]:
         """Извлекает признаки для ML модели"""
-        features = {}
+        features: Dict[str, Any] = {}
 
-        # Базовые признаки
+        # Базовые признаки (has_bank — по-прежнему из полнотекстового analysis, без смены семантики)
         features["has_bank"] = 1 if text_data.get("analysis", {}).get("bank") else 0
+        rb = (bank_resolved or "").strip()
+        features["bank_resolved_has"] = (
+            1 if rb and rb != "Неизвестно" else 0
+        )
+        features["bank_allowlist_matched"] = 1 if bank_allowlist_matched else 0
         features["has_amount"] = 1 if text_data.get("analysis", {}).get("amount") else 0
         features["has_date"] = 1 if text_data.get("analysis", {}).get("date") else 0
         features["has_time"] = 1 if text_data.get("analysis", {}).get("time") else 0
@@ -1065,7 +1305,9 @@ class AdvancedCheckParser:
         )
 
         # Признаки безопасности
-        security = text_data.get("security_data", {})
+        security = security_data if security_data is not None else (
+            text_data.get("security_data") or {}
+        )
         features["risk_score"] = security.get("risk_score", 0.0)
         features["red_flags_count"] = len(security.get("red_flags", []))
 
@@ -1088,6 +1330,36 @@ class AdvancedCheckParser:
         except:
             return ""
 
+    def _assess_attention_quality(self, attention_1d: Any) -> Dict[str, Any]:
+        """Quality-gate для attention: контраст/дисперсия/доля горячих patch."""
+        try:
+            arr = np.asarray(attention_1d, dtype=float).reshape(-1)
+            if arr.size < 4:
+                return {"level": "low", "reason": "too_few_patches"}
+            arr = np.nan_to_num(arr, nan=0.0, posinf=0.0, neginf=0.0)
+            if np.max(arr) > 0:
+                arr = arr / float(np.max(arr))
+            std = float(np.std(arr))
+            median = float(np.median(arr))
+            p90 = float(np.percentile(arr, 90))
+            hot_ratio = float(np.mean(arr >= 0.75))
+            contrast = float((p90 + 1e-6) / (median + 1e-6))
+            if std >= 0.16 and contrast >= 2.4 and hot_ratio >= 0.04:
+                level = "high"
+            elif std >= 0.09 and contrast >= 1.6 and hot_ratio >= 0.02:
+                level = "medium"
+            else:
+                level = "low"
+            return {
+                "level": level,
+                "std": round(std, 6),
+                "contrast_top90_to_median": round(contrast, 6),
+                "hot_ratio": round(hot_ratio, 6),
+                "patches": int(arr.size),
+            }
+        except Exception as e:
+            return {"level": "low", "reason": f"quality_error:{e}"}
+
     def extract_visual_features(self, pdf_path: str) -> Dict[str, Any]:
         """
         Извлекает визуальные признаки с помощью Vision AI
@@ -1108,7 +1380,7 @@ class AdvancedCheckParser:
             from PIL import Image
             
             # Загружаем модель
-            model = load_vision_model()
+            model = load_vision_model(os.environ.get("VISUAL_ML_MODEL_PATH") or None)
             if model is None:
                 # Если модель не загружена, возвращаем базовые признаки
                 return self._extract_basic_visual_features(pdf_path)
@@ -1142,25 +1414,57 @@ class AdvancedCheckParser:
             
             # Генерируем heatmap если есть attention weights
             attention_heatmap = None
+            attention_maps = None
+            attention_quality = {"level": "low", "reason": "attention_missing"}
             if attention_weights is not None:
-                # Конвертируем attention weights в numpy
-                attention_np = attention_weights.cpu().numpy()[0]  # Берем первый batch
-                # Reshape для heatmap (ViT patch attention)
-                patch_size = 16
-                h_patches = int(np.sqrt(attention_np.shape[0]))
-                w_patches = h_patches
-                attention_2d = attention_np[:h_patches * w_patches].reshape(h_patches, w_patches)
-                
-                # Генерируем heatmap
-                attention_heatmap = generate_attention_heatmap(
-                    image_np,
-                    attention_2d,
-                    method='gradcam'
-                )
+                try:
+                    attention_raw = attention_weights.detach().cpu().numpy()
+                except Exception:
+                    attention_raw = np.asarray(attention_weights)
+                attention_maps = attention_raw.tolist()
+                if attention_raw.ndim > 0:
+                    # Ожидаем [batch, patches] или [patches]; приводим к 1D.
+                    if attention_raw.ndim >= 2:
+                        attention_1d = np.asarray(attention_raw[0]).reshape(-1)
+                    else:
+                        attention_1d = np.asarray(attention_raw).reshape(-1)
+                    attention_quality = self._assess_attention_quality(attention_1d)
+                    if attention_1d.size >= 4:
+                        h_patches = int(np.sqrt(attention_1d.size))
+                        w_patches = h_patches
+                        if (
+                            h_patches > 1
+                            and h_patches * w_patches > 0
+                            and attention_quality.get("level") in ("high", "medium")
+                        ):
+                            attention_2d = attention_1d[:h_patches * w_patches].reshape(h_patches, w_patches)
+                            # Генерируем heatmap
+                            attention_heatmap = generate_attention_heatmap(
+                                image_np,
+                                attention_2d,
+                                method='gradcam'
+                            )
+                            try:
+                                import fitz
+                                import numpy as np
+                                from src.ml.vision.image_preprocessor import remap_rgba_attention_canvas_to_page
+                                from src.verification.visual_config import get_visual_pdf_dpi
+
+                                dpi_v = float(get_visual_pdf_dpi())
+                                doc_pg = fitz.open(pdf_path)
+                                pix0 = doc_pg[0].get_pixmap(matrix=fitz.Matrix(dpi_v / 72.0, dpi_v / 72.0))
+                                ow, oh = int(pix0.width), int(pix0.height)
+                                doc_pg.close()
+                                attn_u8 = np.asarray(attention_heatmap, dtype=np.uint8)
+                                if attn_u8.ndim == 3 and attn_u8.shape[2] == 4 and ow > 0 and oh > 0:
+                                    attention_heatmap = remap_rgba_attention_canvas_to_page(attn_u8, ow, oh)
+                            except Exception as ex:
+                                logger.warning("Attention remap to page space skipped: %s", ex)
             
             return {
                 'visual_authenticity': authenticity_score,
-                'attention_maps': attention_weights.cpu().numpy().tolist() if attention_weights is not None else None,
+                'attention_maps': attention_maps,
+                'attention_quality': attention_quality,
                 'attention_heatmap': attention_heatmap.tolist() if attention_heatmap is not None else None,
                 'visual_anomalies': anomalies,
                 'visual_features': visual_features,
@@ -1235,11 +1539,21 @@ def extract_features_and_verdicts(pdf_path: str) -> Tuple[Dict, Dict, Dict, List
     # Используем обновленный метод извлечения ML признаков
     text_data = data.get("text_data", {})
     image_data = data.get("image_data", {})
-    features = parser._extract_ml_features(text_data, metadata, image_data)
+    features = parser._extract_ml_features(
+        text_data,
+        metadata,
+        image_data,
+        bank_resolved=data.get("bank"),
+        bank_allowlist_matched=bool(
+            (data.get("security_data") or {}).get("bank_allowlist_matched")
+        ),
+        security_data=data.get("security_data"),
+    )
 
     # Формируем поля для базы данных
     fields = {
         "issuer_bank": analysis.get("bank"),
+        "amount": analysis.get("amount"),
         "status_operation": analysis.get("status"),
         "date_str": analysis.get("date"),
         "time_str": analysis.get("time"),

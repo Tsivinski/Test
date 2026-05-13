@@ -13,11 +13,13 @@ from src.api.dependencies.auth import get_current_user
 from src.api.exceptions import ValidationError
 from src.services.file_storage import FileStorageService
 from src.services.file_validator import FileValidator
+from src.services.image_processor import ImageProcessor
 router = APIRouter()
 logger = logging.getLogger(__name__)
 
 file_storage = FileStorageService()
 file_validator = FileValidator()
+image_processor = ImageProcessor()
 
 
 def process_document_background(document_id: str):
@@ -263,6 +265,58 @@ async def get_document_thumbnail(
     
     return FileResponse(
         path=str(thumbnail_path),
+        media_type='image/jpeg'
+    )
+
+
+@router.get("/{document_id}/preview")
+async def get_document_preview(
+    document_id: str,
+    current_user: User = Depends(get_current_user),
+    db: Session = Depends(get_db)
+):
+    """
+    Получение high-res preview документа для страницы просмотра.
+    """
+    document = db.query(Document).filter(
+        Document.document_id == document_id
+    ).first()
+
+    if not document:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail="Document not found"
+        )
+
+    if document.user_id != current_user.id and current_user.role != "admin":
+        raise HTTPException(
+            status_code=status.HTTP_403_FORBIDDEN,
+            detail="You don't have access to this document"
+        )
+
+    source_path = file_storage.storage_root / document.file_path
+    if not source_path.exists():
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail="File not found on disk"
+        )
+
+    preview_path = file_storage.get_thumbnail_path(document.document_id, "preview.jpg")
+    if not preview_path.exists():
+        created = image_processor.create_document_preview(
+            source_path=source_path,
+            output_path=preview_path,
+            max_side=2200,
+            quality=93,
+        )
+        if not created or not created.exists():
+            raise HTTPException(
+                status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
+                detail="Preview generation failed"
+            )
+
+    return FileResponse(
+        path=str(preview_path),
         media_type='image/jpeg'
     )
 

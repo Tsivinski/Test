@@ -1,8 +1,24 @@
 """Pydantic schemas for documents."""
-from pydantic import BaseModel, Field, ConfigDict
+from pydantic import BaseModel, Field, ConfigDict, field_serializer
 from typing import Optional, Dict, Any, Union
-from datetime import datetime, date
+from datetime import datetime, date, timezone
 from decimal import Decimal
+
+
+def _serialize_api_temporal(v: Any) -> Any:
+    """JSON: datetime в UTC с суффиксом Z; date — только дата (локальный календарный день)."""
+    if v is None:
+        return None
+    if isinstance(v, datetime):
+        if v.tzinfo is None:
+            dt = v.replace(tzinfo=timezone.utc)
+        else:
+            dt = v.astimezone(timezone.utc)
+        s = dt.isoformat(timespec="seconds")
+        return s.replace("+00:00", "Z")
+    if isinstance(v, date):
+        return v.isoformat()
+    return v
 
 
 class DocumentBase(BaseModel):
@@ -54,18 +70,32 @@ class DocumentResponse(DocumentBase):
     status: str
     authenticity_status: Optional[str] = None
     authenticity_score: Optional[float] = None
+    primary_verdict: Optional[str] = None
     authenticity_details: Optional[Dict[str, Any]] = None
     processing_time_ms: Optional[int] = None
+    processing_started_at: Optional[datetime] = None
+    processing_completed_at: Optional[datetime] = None
     file_path: Optional[str] = None
     thumbnail_path: Optional[str] = None
     extraction_summary: Optional[Dict[str, Any]] = None
     ocr_text: Optional[str] = None
     error_message: Optional[str] = None
     metadata_analysis: Optional[Dict[str, Any]] = None
+    explainability_data: Optional[Dict[str, Any]] = None
     ai_verdict: Optional[str] = None
     ai_confidence: Optional[float] = None
     created_at: datetime
     updated_at: Optional[datetime] = None
+
+    @field_serializer(
+        "created_at",
+        "updated_at",
+        "processing_started_at",
+        "processing_completed_at",
+        "check_date",
+    )
+    def _serialize_temporal_fields(self, v: Any, _info: Any) -> Any:
+        return _serialize_api_temporal(v)
 
 
 class DocumentListResponse(BaseModel):
@@ -78,11 +108,16 @@ class DocumentListResponse(BaseModel):
     file_name: Optional[str] = Field(None, validation_alias="original_filename")
     status: str
     authenticity_status: Optional[str] = None
+    primary_verdict: Optional[str] = None
     check_number: Optional[str] = None
     check_date: Optional[Union[date, datetime]] = Field(None, validation_alias="extracted_date")
     bank_name: Optional[str] = Field(None, validation_alias="extracted_bank")
     extracted_amount: Optional[Decimal] = None
     created_at: datetime
+
+    @field_serializer("created_at", "check_date")
+    def _serialize_list_temporal(self, v: Any, _info: Any) -> Any:
+        return _serialize_api_temporal(v)
 
 
 class DocumentFilter(BaseModel):
@@ -90,6 +125,7 @@ class DocumentFilter(BaseModel):
     
     status: Optional[str] = None
     authenticity_status: Optional[str] = None
+    primary_verdict: Optional[str] = None
     bank_name: Optional[str] = None
     check_date_from: Optional[datetime] = None
     check_date_to: Optional[datetime] = None

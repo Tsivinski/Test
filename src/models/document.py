@@ -106,3 +106,20 @@ class Document(Base):
     def __repr__(self):
         return f"<Document(id={self.id}, document_id='{self.document_id}', status='{self.status}')>"
 
+    @property
+    def primary_verdict(self) -> str | None:
+        """
+        Canonical primary verdict extracted from verification payload.
+        Priority: authenticity_details.verdicts -> extraction_summary.verdicts.
+        """
+        candidates: list[str] = []
+        auth_details = self.authenticity_details if isinstance(self.authenticity_details, dict) else {}
+        ext_summary = self.extraction_summary if isinstance(self.extraction_summary, dict) else {}
+        for src in (auth_details, ext_summary):
+            verdicts = src.get("verdicts")
+            if isinstance(verdicts, list):
+                for v in verdicts:
+                    if isinstance(v, str) and v.strip():
+                        candidates.append(v.strip())
+        return candidates[0] if candidates else None
+

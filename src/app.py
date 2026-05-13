@@ -652,7 +652,10 @@ def analyze_visual():
                 import numpy as np
                 
                 heatmap_array = np.array(visual_analysis['attention_heatmap'], dtype=np.uint8)
-                heatmap_img = Image.fromarray(heatmap_array)
+                if heatmap_array.ndim == 3 and heatmap_array.shape[2] == 4:
+                    heatmap_img = Image.fromarray(heatmap_array, mode="RGBA")
+                else:
+                    heatmap_img = Image.fromarray(heatmap_array)
                 
                 # Конвертируем в base64
                 import io

@@ -14,6 +14,7 @@ import torch.nn.functional as F
 from transformers import ViTModel, ViTConfig
 
 logger = logging.getLogger(__name__)
+_MODEL_CACHE: dict[tuple[str, str], "HybridVisionModel"] = {}
 
 # Попытка импортировать timm, если недоступен - используем torchvision
 try:
@@ -418,9 +419,13 @@ def load_vision_model(
     if not os.path.exists(model_path):
         logger.warning(f"Vision model not found at {model_path}")
         return None
+    cache_key = (str(model_path), str(device))
+    if cache_key in _MODEL_CACHE:
+        return _MODEL_CACHE[cache_key]
     
     try:
         model = HybridVisionModel.load_from_checkpoint(str(model_path), device=device)
+        _MODEL_CACHE[cache_key] = model
         logger.info(f"Vision model loaded from {model_path}")
         return model
     except Exception as e:

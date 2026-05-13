@@ -80,6 +80,7 @@ class UserListResponse(BaseModel):
 class UserAdminUpdate(UserUpdate):
     """Схема обновления пользователя администратором."""
 
+    email: Optional[EmailStr] = None
     is_active: Optional[bool] = None
     is_blocked: Optional[bool] = None
     company_id: Optional[int] = None

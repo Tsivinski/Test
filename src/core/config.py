@@ -78,6 +78,15 @@ class Settings(BaseSettings):
     PROMETHEUS_PORT: int = 9090
     ENABLE_METRICS: bool = True
     
+    # Reference templates / ROI (addendum: default off until calibrated)
+    ENABLE_REFERENCE_TEMPLATE_LAYOUT: bool = False
+    ENABLE_ROI_HEATMAP_FUSION: bool = False
+    REFERENCE_TEMPLATE_MAX_N: int = 5
+    REFERENCE_TEMPLATE_W_PHASH: float = 0.5
+    REFERENCE_TEMPLATE_W_SSIM: float = 0.5
+    REFERENCE_TEMPLATE_PHASH_MAX_NORM: int = 16
+    REFERENCE_TEMPLATE_LAYOUT_SCORE_THRESHOLD: float = 0.55
+
     # MLflow
     MLFLOW_TRACKING_URI: str = "http://localhost:5000"
     MLFLOW_EXPERIMENT_NAME: str = "pdf_check_auth"

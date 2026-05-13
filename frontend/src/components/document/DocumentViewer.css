@@ -5,13 +5,16 @@
   border: 1px solid var(--border-color);
   border-radius: 12px;
   overflow: hidden;
-  height: 600px;
+  min-height: 420px;
+  height: min(78vh, 920px);
 }
 
 .document-viewer-toolbar {
   display: flex;
   justify-content: space-between;
-  align-items: center;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 10px 16px;
   padding: 12px 16px;
   background-color: var(--bg-secondary);
   border-bottom: 1px solid var(--border-color);
@@ -34,9 +37,30 @@
   color: var(--text-secondary);
 }
 
+.document-viewer-hint {
+  font-size: 11px;
+  color: var(--text-secondary);
+  opacity: 0.85;
+  max-width: 36rem;
+  line-height: 1.35;
+}
+
 .document-viewer-controls {
   display: flex;
+  flex-wrap: wrap;
+  align-items: center;
   gap: 8px;
+}
+
+.document-viewer-zoom-slider {
+  width: min(200px, 32vw);
+  accent-color: var(--primary-color, #3b82f6);
+  cursor: pointer;
+}
+
+.viewer-btn-wide {
+  padding-left: 12px;
+  padding-right: 12px;
 }
 
 .viewer-btn {
@@ -68,11 +92,17 @@
   align-items: center;
   background-color: var(--bg-secondary);
   position: relative;
+  touch-action: none;
 }
 
 .document-viewer-image-container {
   transition: transform 0.1s ease-out;
   transform-origin: center;
+  will-change: transform;
+}
+
+.document-viewer-image-container.dragging {
+  transition: none;
 }
 
 .document-viewer-image {
@@ -80,5 +110,6 @@
   height: auto;
   display: block;
   user-select: none;
+  image-rendering: auto;
 }
 

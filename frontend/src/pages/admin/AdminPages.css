@@ -68,6 +68,8 @@
   border: 1px solid var(--border-color);
   border-radius: 12px;
   padding: 24px;
+  /* Длинные страницы (мониторинг): запас снизу при прокрутке */
+  padding-bottom: 48px;
 }
 
 .search-section {

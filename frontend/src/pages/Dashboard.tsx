@@ -206,10 +206,6 @@ export const Dashboard: React.FC = () => {
             <Upload size={18} style={{ marginRight: '0.35rem', verticalAlign: 'middle' }} />
             Загрузить документ
           </Link>
-          <Link to="/analytics" className="btn btn-secondary">
-            <BarChart3 size={18} style={{ marginRight: '0.35rem', verticalAlign: 'middle' }} />
-            Аналитика
-          </Link>
         </div>
       </div>
 

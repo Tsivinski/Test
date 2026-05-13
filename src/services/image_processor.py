@@ -1,6 +1,7 @@
 """Image processing service."""
 from pathlib import Path
 from typing import Optional, Tuple
+import io
 import logging
 
 from PIL import Image, ImageEnhance, ImageOps
@@ -55,6 +56,50 @@ class ImageProcessor:
                 
         except Exception as e:
             logger.error(f"Error creating thumbnail: {e}")
+            return None
+
+    def create_document_preview(
+        self,
+        source_path: Path,
+        output_path: Path,
+        max_side: int = 2200,
+        quality: int = 93,
+    ) -> Optional[Path]:
+        """
+        Создание high-res превью для просмотра документа.
+        Поддерживает PDF (первая страница) и изображения.
+        """
+        try:
+            suffix = source_path.suffix.lower()
+            output_path.parent.mkdir(parents=True, exist_ok=True)
+
+            if suffix == ".pdf":
+                import fitz  # Local import to avoid hard dependency for all flows.
+
+                with fitz.open(source_path) as doc:
+                    if len(doc) == 0:
+                        return None
+                    page = doc[0]
+                    zoom = 2.0
+                    pix = page.get_pixmap(matrix=fitz.Matrix(zoom, zoom))
+                    img = Image.open(io.BytesIO(pix.tobytes("png")))
+            else:
+                img = Image.open(source_path)
+
+            with img:
+                if img.mode in ("RGBA", "LA", "P"):
+                    img = img.convert("RGB")
+
+                w, h = img.size
+                if max(w, h) > max_side:
+                    scale = max_side / float(max(w, h))
+                    target = (max(1, int(w * scale)), max(1, int(h * scale)))
+                    img = img.resize(target, Image.Resampling.LANCZOS)
+
+                img.save(output_path, "JPEG", quality=quality, optimize=True)
+                return output_path
+        except Exception as e:
+            logger.error("Error creating document preview: %s", e)
             return None
     
     def enhance_image(

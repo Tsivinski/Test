@@ -7,6 +7,7 @@ from typing import Any, Optional
 from sqlalchemy.orm import Session
 
 from src.models import Document, User
+from src.models.enums import ProcessingStatus
 
 
 def parse_range_end_exclusive(date_to: str) -> datetime:
@@ -43,6 +44,7 @@ def compute_analytics_overview(
             "average_processing_time": 0,
             "status_distribution": {},
             "authenticity_distribution": {},
+            "verdict_distribution": {},
             "top_banks": [],
         }
 
@@ -61,6 +63,23 @@ def compute_analytics_overview(
         if doc.authenticity_status:
             auth_dist[doc.authenticity_status] = auth_dist.get(doc.authenticity_status, 0) + 1
 
+    verdict_dist: dict[str, int] = {}
+    for doc in documents:
+        primary_verdict = None
+        details = doc.authenticity_details if isinstance(doc.authenticity_details, dict) else {}
+        summary = doc.extraction_summary if isinstance(doc.extraction_summary, dict) else {}
+        for src in (details, summary):
+            verdicts = src.get("verdicts")
+            if isinstance(verdicts, list):
+                primary_verdict = next(
+                    (v.strip() for v in verdicts if isinstance(v, str) and v.strip()),
+                    None,
+                )
+                if primary_verdict:
+                    break
+        if primary_verdict:
+            verdict_dist[primary_verdict] = verdict_dist.get(primary_verdict, 0) + 1
+
     bank_counts: dict[str, int] = {}
     for doc in documents:
         bank = getattr(doc, "extracted_bank", None)
@@ -72,13 +91,25 @@ def compute_analytics_overview(
         for bank, count in sorted(bank_counts.items(), key=lambda x: x[1], reverse=True)[:10]
     ]
 
+    completed_ms = [
+        int(d.processing_time_ms)
+        for d in documents
+        if d.status == ProcessingStatus.COMPLETED.value
+        and d.processing_time_ms is not None
+        and d.processing_time_ms > 0
+    ]
+    average_processing_time = (
+        round(sum(completed_ms) / len(completed_ms) / 1000, 1) if completed_ms else 0
+    )
+
     return {
         "total_documents": total_count,
         "documents_today": documents_today,
         "success_rate": round(success_rate, 2),
-        "average_processing_time": 42,
+        "average_processing_time": average_processing_time,
         "status_distribution": status_dist,
         "authenticity_distribution": auth_dist,
+        "verdict_distribution": verdict_dist,
         "top_banks": top_banks,
     }
 

@@ -13,6 +13,7 @@ from typing import Any, Dict, List, Optional, Tuple
 from src.db.database import SessionLocal
 from src.models import Document
 from src.models.enums import AuthenticityStatus, ProcessingStatus
+from src.verification.verdict_registry import VerdictCode
 
 logger = logging.getLogger(__name__)
 
@@ -60,6 +61,17 @@ def _enrich_result_for_notify(result: Dict[str, Any], auth_status: str, score: D
     result["model_used"] = result.get("parser_used") or "pdf_pipeline"
 
 
+def _ensure_min_verdicts_for_non_authentic(verdicts: list[Any], auth_status: str) -> list[str]:
+    normalized = [str(v).strip() for v in verdicts if str(v).strip()]
+    if normalized:
+        return normalized
+    if auth_status == AuthenticityStatus.FAKE.value:
+        return [VerdictCode.FAKE_PROOF.value]
+    if auth_status == AuthenticityStatus.SUSPICIOUS.value:
+        return [VerdictCode.ML_HIGH_FAKE_RISK.value]
+    return normalized
+
+
 def save_telegram_processing_as_document(result: Dict[str, Any]) -> Optional[str]:
     """
     Insert a completed Document for a Telegram-processed PDF.
@@ -85,6 +97,7 @@ def save_telegram_processing_as_document(result: Dict[str, Any]) -> Optional[str
         verdicts = list(verdicts.values()) if verdicts else []
 
     auth_status, auth_score = _verdicts_to_authenticity(verdicts, metadata, fields)
+    verdicts = _ensure_min_verdicts_for_non_authentic(verdicts, auth_status)
     _enrich_result_for_notify(result, auth_status, auth_score)
 
     path_obj = Path(file_path)
@@ -100,6 +113,10 @@ def save_telegram_processing_as_document(result: Dict[str, Any]) -> Optional[str
     extracted_amount = None
     if isinstance(fields, dict):
         raw_amt = fields.get("amount") or fields.get("sum")
+        if raw_amt is None and isinstance(result, dict):
+            raw_amt = result.get("amount")
+        if raw_amt is None and isinstance(features, dict):
+            raw_amt = features.get("amount")
         if raw_amt is not None:
             try:
                 extracted_amount = Decimal(str(raw_amt).replace(",", ".").replace(" ", ""))

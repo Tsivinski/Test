@@ -104,6 +104,16 @@ export const AdminuxSidebar: React.FC<SidebarProps> = ({ isOpen }) => {
                 <span>Мониторинг</span>
               </NavLink>
             </div>
+            <div className="nav-item">
+              <NavLink className="nav-link" to="/admin/pdf-metadata">
+                <span>PDF-метаданные</span>
+              </NavLink>
+            </div>
+            <div className="nav-item">
+              <NavLink className="nav-link" to="/admin/reference-receipts">
+                <span>Эталонные квитанции</span>
+              </NavLink>
+            </div>
           </div>
         </li>
       </ul>

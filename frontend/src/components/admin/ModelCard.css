@@ -69,9 +69,27 @@
   color: #92400e;
 }
 
+.model-status-placeholder {
+  background-color: #e0ecff;
+  color: #1f4f9c;
+}
+
+.model-card-placeholder {
+  border-style: dashed;
+}
+
 .model-card-type {
   margin-bottom: 16px;
   font-size: 14px;
+}
+
+.model-placeholder-note {
+  margin-bottom: 16px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background-color: var(--bg-secondary);
+  color: var(--text-secondary);
+  font-size: 13px;
 }
 
 .model-card-label {

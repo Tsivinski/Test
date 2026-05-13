@@ -101,7 +101,13 @@ def normalize_legacy_verdict_message(message: str) -> str | None:
             return code
     # Русские/старые строки из парсера
     low = message.lower()
-    if "подозрительный producer" in low or "producer" in low and "подозр" in low:
+    if "модификации раньше" in low or (
+        "дата" in low and "модификации" in low and "создания" in low
+    ):
+        return VerdictCode.FAKE_PROOF_WRONG_METADATA.value
+    if ("подозрительный producer" in low) or (
+        ("producer" in low) and ("подозр" in low)
+    ):
         return VerdictCode.UNKNOWN_PRODUCER.value
     if "подозрительные метаданные" in low:
         return VerdictCode.FAKE_PROOF_WRONG_METADATA.value
@@ -141,11 +147,18 @@ def derive_authenticity_from_verdicts(verdicts: list[str]) -> tuple[str, float]:
     return AuthenticityStatus.SUSPICIOUS.value, max(0.25, 0.65 - 0.08 * len(verdicts))
 
 
-def build_verdicts_payload(verdicts: list[str], evidence: dict[str, Any]) -> dict[str, Any]:
+def build_verdicts_payload(
+    verdicts: list[str],
+    evidence: dict[str, Any],
+    parsed: dict[str, Any] | None = None,
+) -> dict[str, Any]:
     """Контракт для extraction_summary / API: verdicts + evidence + человекочитаемые подписи."""
+    from src.verification.verdict_explainability import build_verdicts_detail_rows
+
     unique = sorted(set(verdicts))
+    p = parsed if isinstance(parsed, dict) else {}
     return {
         "verdicts": unique,
-        "verdicts_detail": [{"code": c, "message_ru": verdict_message_ru(c)} for c in unique],
+        "verdicts_detail": build_verdicts_detail_rows(unique, verdicts, evidence, p),
         "evidence": evidence,
     }

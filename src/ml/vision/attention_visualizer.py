@@ -3,13 +3,16 @@
 """
 
 import logging
-from typing import Optional, Tuple
 
 import cv2
 import numpy as np
 from PIL import Image
 
 logger = logging.getLogger(__name__)
+
+# Согласовано с src.verification.pipeline для альфы маски (без циклических импортов).
+_OVERLAY_ALPHA_GAMMA = 0.72
+_OVERLAY_ALPHA_MAX = 200.0
 
 
 def generate_attention_heatmap(
@@ -26,7 +29,7 @@ def generate_attention_heatmap(
         method: Метод визуализации ('gradcam', 'simple', 'weighted')
     
     Returns:
-        Heatmap изображение (RGB)
+        Heatmap маска (H×W×4, RGBA): цвет JET + alpha от салентности, без наложения на фото.
     """
     if method == 'gradcam':
         return generate_gradcam_heatmap(image, attention_weights)
@@ -67,18 +70,14 @@ def generate_simple_heatmap(
     )
     
     # Применяем colormap
-    heatmap = cv2.applyColorMap(
+    heatmap_bgr = cv2.applyColorMap(
         (attention_resized * 255).astype(np.uint8),
         cv2.COLORMAP_JET
     )
-    
-    # Конвертируем BGR в RGB
-    heatmap = cv2.cvtColor(heatmap, cv2.COLOR_BGR2RGB)
-    
-    # Наложение на исходное изображение
-    overlay = cv2.addWeighted(image, 0.6, heatmap, 0.4, 0)
-    
-    return overlay
+    heatmap_rgb = cv2.cvtColor(heatmap_bgr, cv2.COLOR_BGR2RGB)
+    s = np.clip(attention_resized.astype(np.float32), 0.0, 1.0)
+    a = (np.power(s, _OVERLAY_ALPHA_GAMMA) * _OVERLAY_ALPHA_MAX).astype(np.uint8)
+    return np.dstack([heatmap_rgb, a])
 
 
 def generate_weighted_heatmap(
@@ -116,20 +115,15 @@ def generate_weighted_heatmap(
     mask = attention_resized > threshold
     
     # Применяем colormap
-    heatmap = cv2.applyColorMap(
+    heatmap_bgr = cv2.applyColorMap(
         (attention_resized * 255).astype(np.uint8),
         cv2.COLORMAP_HOT
     )
-    heatmap = cv2.cvtColor(heatmap, cv2.COLOR_BGR2RGB)
-    
-    # Наложение только на важные области
-    result = image.copy()
-    result[mask] = cv2.addWeighted(
-        image[mask], 0.4,
-        heatmap[mask], 0.6, 0
-    )
-    
-    return result
+    heatmap_rgb = cv2.cvtColor(heatmap_bgr, cv2.COLOR_BGR2RGB)
+    s = np.clip(attention_resized.astype(np.float32), 0.0, 1.0)
+    s = np.where(mask, np.maximum(s, 0.35), s * 0.25)
+    a = (np.power(s, _OVERLAY_ALPHA_GAMMA) * _OVERLAY_ALPHA_MAX).astype(np.uint8)
+    return np.dstack([heatmap_rgb, a])
 
 
 def generate_gradcam_heatmap(
@@ -144,7 +138,7 @@ def generate_gradcam_heatmap(
         attention_weights: Attention weights
     
     Returns:
-        Heatmap изображение
+        RGBA маска (без «запекания» исходного изображения)
     """
     # Нормализуем и применяем ReLU (только положительные значения)
     attention_norm = np.maximum(attention_weights, 0)
@@ -171,12 +165,10 @@ def generate_gradcam_heatmap(
         (attention_blurred * 255).astype(np.uint8),
         cv2.COLORMAP_JET
     )
-    heatmap = cv2.cvtColor(heatmap, cv2.COLOR_BGR2RGB)
-    
-    # Наложение
-    overlay = cv2.addWeighted(image, 0.5, heatmap, 0.5, 0)
-    
-    return overlay
+    heatmap_rgb = cv2.cvtColor(heatmap, cv2.COLOR_BGR2RGB)
+    s = np.clip(attention_blurred.astype(np.float32), 0.0, 1.0)
+    a = (np.power(s, _OVERLAY_ALPHA_GAMMA) * _OVERLAY_ALPHA_MAX).astype(np.uint8)
+    return np.dstack([heatmap_rgb, a])
 
 
 def generate_anomaly_heatmap(
@@ -255,7 +247,8 @@ def save_heatmap(
         True если успешно
     """
     try:
-        img = Image.fromarray(heatmap.astype(np.uint8))
+        mode = "RGBA" if heatmap.ndim == 3 and heatmap.shape[2] == 4 else "RGB"
+        img = Image.fromarray(heatmap.astype(np.uint8), mode=mode)
         img.save(output_path, format=format)
         return True
     except Exception as e:
@@ -284,13 +277,25 @@ def create_comparison_image(
         h, w = original.shape[:2]
         comparison = np.zeros((h, w * 2, 3), dtype=np.uint8)
         comparison[:, :w] = original
-        comparison[:, w:] = heatmap
+        if heatmap.ndim == 3 and heatmap.shape[2] == 4:
+            hm = heatmap[..., :3].astype(np.float32)
+            a = (heatmap[..., 3].astype(np.float32) / 255.0)[..., None]
+            bg = np.full((h, w, 3), 255.0, dtype=np.float32)
+            right = bg * (1.0 - a * 0.9) + hm * (a * 0.9)
+            comparison[:, w:] = np.clip(right, 0.0, 255.0).astype(np.uint8)
+        else:
+            comparison[:, w:] = heatmap
         
         # Добавляем разделитель
         comparison[:, w-2:w+2] = [255, 255, 255]
         
         return comparison
     else:
-        # Накладываем
+        if heatmap.ndim == 3 and heatmap.shape[2] == 4:
+            hm = heatmap[..., :3].astype(np.float32)
+            a = (heatmap[..., 3].astype(np.float32) / 255.0)[..., None]
+            base = original.astype(np.float32)
+            out = base * (1.0 - a * 0.55) + hm * (a * 0.55)
+            return np.clip(out, 0.0, 255.0).astype(np.uint8)
         return cv2.addWeighted(original, 0.5, heatmap, 0.5, 0)
 

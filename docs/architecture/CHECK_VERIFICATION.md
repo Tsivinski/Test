@@ -24,6 +24,8 @@
 2. Фоновая задача вызывает `run_verification_for_document` → [`CheckVerificationPipeline`](../../src/verification/pipeline.py): ingest → parse (только PDF через `AdvancedCheckParser`) → **единый растр** первой страницы → превью и **перцептивный хеш** с того же файла → visual (эвристики + опционально ML в `evidence.visual.ml_layer` и fusion) → metadata → semantic → дубликаты → fuse.
 3. Ручной повтор: `POST /api/v1/ml/process/{document_id}` запускает тот же пайплайн.
 
+В конце прогона в `Document` сохраняются `processing_started_at`, `processing_completed_at` и `processing_time_ms`; в аналитике overview среднее время обработки — среднее `processing_time_ms` (в секундах, одна десятичная) по завершённым документам с ненулевым временем.
+
 ## Дубликаты
 
 `PROOF_EXISTS` выставляется, если в той же `company_id` уже есть другой документ:
@@ -38,6 +40,9 @@
 | Источник | Что даёт | Где в коде |
 |----------|-----------|------------|
 | Единый растр первой страницы | Один PNG по фиксированному DPI для thumbnail, `content_phash`, яркость в `evidence.visual.unified_raster` | [`pdf_page_raster.py`](../../src/verification/pdf_page_raster.py), DPI `VISUAL_PDF_DPI` (по умолчанию 300) |
+
+**Превью в UI и маска тепловой карты:** до полного выравнивания пайплайна JPEG `preview.jpg` (страница PDF через `fitz` с другим масштабом и лимитом стороны) и PNG overlay из explainability (семантика с единого растра, даунскейл до 1024 px) могут слегка расходиться по пиксельной сетке; в `explainability_data` сохраняются `overlay_reference_width` / `overlay_reference_height` финальной маски для согласованного aspect-ratio на фронте.
+
 | Парсер PDF | `structure_data` (шрифты, layout), `security_data`, `image_data` | [`collect_visual_verdicts`](../../src/verification/visual_forensics.py) |
 | Эвристики | Пороги числа шрифтов и `layout_complexity` → подтипы `FAKE_PROOF_*`; яркость с растра — только в `visual_notes` | [`visual_config.py`](../../src/verification/visual_config.py): `VISUAL_FONT_COUNT_THRESHOLD`, `VISUAL_LAYOUT_COMPLEXITY_THRESHOLD`, `VISUAL_RASTER_BRIGHTNESS_THRESHOLD` |
 | ML | `evidence.visual.ml_layer`: `fake_risk`, `authenticity_score`, `infer_ms`, `backend`, `elevated_risk` | [`visual_ml.py`](../../src/verification/visual_ml.py) |

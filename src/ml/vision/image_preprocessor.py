@@ -169,6 +169,37 @@ def resize_with_padding(
     return new_image
 
 
+def letterbox_inset(
+    original_width: int, original_height: int, target_width: int, target_height: int
+) -> tuple[int, int, int, int]:
+    """
+    Параметры вставки изображения в холст target_* (как в resize_with_padding).
+    Возвращает: new_width, new_height, paste_x, paste_y.
+    """
+    scale = min(target_width / original_width, target_height / original_height)
+    new_width = int(original_width * scale)
+    new_height = int(original_height * scale)
+    paste_x = (target_width - new_width) // 2
+    paste_y = (target_height - new_height) // 2
+    return new_width, new_height, paste_x, paste_y
+
+
+def remap_rgba_attention_canvas_to_page(
+    canvas_rgba: np.ndarray,
+    original_width: int,
+    original_height: int,
+) -> np.ndarray:
+    """
+    Обратный letterbox: RGBA на квадратном холсте (например 512×512) -> полный кадр страницы WxH.
+    """
+    ch, cw = canvas_rgba.shape[:2]
+    nw, nh, px, py = letterbox_inset(original_width, original_height, cw, ch)
+    crop = canvas_rgba[py : py + nh, px : px + nw]
+    if crop.size == 0:
+        return canvas_rgba
+    return cv2.resize(crop, (original_width, original_height), interpolation=cv2.INTER_CUBIC)
+
+
 def get_augmentation_transforms(is_training: bool = True):
     """
     Получает трансформации для аугментации данных

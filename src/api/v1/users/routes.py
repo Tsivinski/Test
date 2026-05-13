@@ -40,6 +40,21 @@ def _ensure_telegram_unique(
         )
 
 
+def _ensure_email_unique(db: Session, email: str | None, exclude_user_id: int) -> None:
+    if not email:
+        return
+    exists = (
+        db.query(User)
+        .filter(User.email == email, User.id != exclude_user_id)
+        .first()
+    )
+    if exists:
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="Email уже зарегистрирован",
+        )
+
+
 @router.get("/me", response_model=UserResponse)
 async def get_current_user_profile(
     current_user: User = Depends(get_current_user),
@@ -177,6 +192,8 @@ async def update_user(
 
     if "telegram_id" in update_data:
         _ensure_telegram_unique(db, update_data["telegram_id"], user.id)
+    if "email" in update_data:
+        _ensure_email_unique(db, update_data["email"], user.id)
 
     for field, value in update_data.items():
         setattr(user, field, value)

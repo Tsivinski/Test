@@ -33,6 +33,7 @@ export interface Document {
   mime_type: string;
   status: 'pending' | 'processing' | 'completed' | 'failed';
   authenticity_status?: 'authentic' | 'suspicious' | 'fake';
+  primary_verdict?: string;
   authenticity_score?: number;
   bank_name?: string;
   extracted_amount?: number;
@@ -86,6 +87,7 @@ export interface ApiError {
 export interface DocumentFilter {
   status?: string;
   authenticity_status?: string;
+  primary_verdict?: string;
   bank_name?: string;
   date_from?: string;
   date_to?: string;

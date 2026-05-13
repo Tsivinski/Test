@@ -19,6 +19,15 @@ function toIsoDateLocal(d: Date): string {
   return `${y}-${m}-${day}`;
 }
 
+/** Секунды для карточки «Среднее время обработки» (русская запятая в дробной части). */
+function formatAvgProcessingSeconds(value: number | null | undefined): string {
+  if (value == null || Number.isNaN(Number(value))) return '—';
+  return `${Number(value).toLocaleString('ru-RU', {
+    minimumFractionDigits: 0,
+    maximumFractionDigits: 2,
+  })} с`;
+}
+
 type DateRangePreset = '7d' | '30d' | '90d' | 'custom';
 
 type ResolvedAnalyticsRange =
@@ -87,6 +96,26 @@ function trendFromSeries(series: { count: number }[] | undefined): {
   }
   const pct = ((b - a) / a) * 100;
   return { value: Math.round(Math.abs(pct) * 10) / 10, isPositive: pct >= 0 };
+}
+
+const VERDICT_LABELS: Record<string, string> = {
+  PROOF_EXISTS: 'Дубликат чека',
+  INCORRECT: 'Не похож на чек',
+  WRONG_STATUS: 'Неверный статус',
+  DATE_NOT_MATCH: 'Проблема даты',
+  UNKNOWN_FILE: 'Неизвестный файл',
+  UNKNOWN_PRODUCER: 'Нетипичный producer',
+  WRONG_BYTES: 'Аномалии структуры',
+  FAKE_PROOF: 'Подделка',
+  FAKE_PROOF_WRONG_METADATA: 'Подделка: метаданные',
+  FAKE_PROOF_MODIFIED: 'Подделка: модификация',
+  FAKE_PROOF_FONTS_NOT_MATCH: 'Подделка: шрифты',
+  FAKE_PROOF_WRONG_LOGO_POSITION: 'Подделка: логотип',
+  ML_HIGH_FAKE_RISK: 'Высокий риск ML',
+};
+
+function verdictLabel(code: string): string {
+  return VERDICT_LABELS[code] || code;
 }
 
 export const Analytics: React.FC = () => {
@@ -275,6 +304,20 @@ export const Analytics: React.FC = () => {
     ],
   };
 
+  const verdictDist = overview?.verdict_distribution as Record<string, number> | undefined;
+  const verdictEntries = verdictDist ? Object.entries(verdictDist).sort((a, b) => b[1] - a[1]) : [];
+  const verdictDistributionData = {
+    labels: verdictEntries.length ? verdictEntries.map(([k]) => verdictLabel(k)) : ['Нет данных'],
+    datasets: [
+      {
+        label: 'Документы',
+        data: verdictEntries.length ? verdictEntries.map(([, v]) => v) : [0],
+        backgroundColor: 'rgba(99, 102, 241, 0.8)',
+        borderColor: 'rgba(99, 102, 241, 1)',
+      },
+    ],
+  };
+
   const lineTrend = trendFromSeries(timeSeries);
   const successRate = overview?.success_rate ?? 0;
   const totalDocs = overview?.total_documents ?? 0;
@@ -410,7 +453,7 @@ export const Analytics: React.FC = () => {
         <MetricsCard title="Доля успешных" value={`${successRate}%`} icon="✅" />
         <MetricsCard
           title="Среднее время обработки"
-          value={`${overview?.average_processing_time ?? '—'} с`}
+          value={formatAvgProcessingSeconds(overview?.average_processing_time)}
           icon="⚡"
           subtitle="Значение с бэкенда (может быть усреднённым)"
         />
@@ -439,6 +482,11 @@ export const Analytics: React.FC = () => {
         <div className="chart-container chart-full-width">
           <h3 className="chart-title">Топ банков</h3>
           <BarChart data={bankDetectionData} height={350} horizontal={true} />
+        </div>
+
+        <div className="chart-container chart-full-width">
+          <h3 className="chart-title">Распределение первичных вердиктов</h3>
+          <BarChart data={verdictDistributionData} height={350} horizontal={true} />
         </div>
       </div>
 

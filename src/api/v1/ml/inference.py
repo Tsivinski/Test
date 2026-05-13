@@ -1,4 +1,6 @@
 """ML inference endpoints."""
+from datetime import datetime
+
 from fastapi import APIRouter, Depends, HTTPException, status, BackgroundTasks
 from sqlalchemy.orm import Session
 from pathlib import Path
@@ -7,6 +9,7 @@ import logging
 
 from src.db.database import get_db
 from src.models import User, Document
+from src.models.enums import ProcessingStatus
 from src.api.dependencies.auth import get_current_user
 from src.api.exceptions import NotFoundError
 from src.services.file_storage import FileStorageService
@@ -21,6 +24,10 @@ file_storage = FileStorageService()
 def process_document_task(document_id: str):
     """Фоновая проверка чека (единый пайплайн)."""
     try:
+        logger.info(
+            "process_document_task start document_id=%s",
+            document_id,
+        )
         run_verification_for_document(document_id)
     except Exception as e:
         logger.exception("Error in process_document_task: %s", e)
@@ -68,7 +75,22 @@ async def process_document(
             status_code=status.HTTP_404_NOT_FOUND,
             detail="File not found on disk"
         )
-    
+
+    now = datetime.utcnow()
+    document.status = ProcessingStatus.PROCESSING.value
+    document.processing_started_at = now
+    document.processing_completed_at = None
+    document.processing_time_ms = None
+    document.error_message = None
+    db.commit()
+    db.refresh(document)
+    logger.info(
+        "process queued document_id=%s status=%s processing_started_at=%s",
+        document_id,
+        document.status,
+        document.processing_started_at.isoformat() if document.processing_started_at else None,
+    )
+
     background_tasks.add_task(process_document_task, document_id)
     
     return {
@@ -122,7 +144,21 @@ async def batch_process_documents(
             if not file_path.exists():
                 failed_ids.append({"id": doc_id, "reason": "File not found"})
                 continue
-            
+
+            now = datetime.utcnow()
+            document.status = ProcessingStatus.PROCESSING.value
+            document.processing_started_at = now
+            document.processing_completed_at = None
+            document.processing_time_ms = None
+            document.error_message = None
+            db.commit()
+            db.refresh(document)
+            logger.info(
+                "batch process queued document_id=%s processing_started_at=%s",
+                doc_id,
+                document.processing_started_at.isoformat() if document.processing_started_at else None,
+            )
+
             background_tasks.add_task(process_document_task, doc_id)
             
             processed_ids.append(doc_id)

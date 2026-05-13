@@ -14,6 +14,30 @@ import {
 export const API_BASE_URL =
   process.env.REACT_APP_API_URL?.trim() || 'http://127.0.0.1:8000/api/v1';
 
+export interface AdminModelListItem {
+  id: number;
+  name: string;
+  version: string;
+  model_type: string;
+  status: string;
+  is_active: boolean;
+  accuracy?: number;
+  precision?: number;
+  recall?: number;
+  f1_score?: number;
+  inference_time_ms?: number;
+  total_predictions?: number;
+  created_at?: string;
+  activated_at?: string | null;
+  is_placeholder?: boolean;
+}
+
+export interface AdminModelsListResponse {
+  models: AdminModelListItem[];
+  total: number;
+  active_count: number;
+}
+
 class ApiClient {
   private client: AxiosInstance;
 
@@ -137,6 +161,13 @@ class ApiClient {
     return response.data;
   }
 
+  async getDocumentPreviewBlob(documentId: string): Promise<Blob> {
+    const response = await this.client.get(`/documents/${documentId}/preview`, {
+      responseType: 'blob',
+    });
+    return response.data;
+  }
+
   async uploadDocument(file: File): Promise<any> {
     const formData = new FormData();
     formData.append('file', file);
@@ -170,6 +201,11 @@ class ApiClient {
 
   async processDocument(documentId: string): Promise<any> {
     const response = await this.client.post(`/ml/process/${documentId}`);
+    return response.data;
+  }
+
+  async getDocumentXai(documentId: string): Promise<any> {
+    const response = await this.client.get(`/ml/explain/${documentId}`);
     return response.data;
   }
 
@@ -334,6 +370,120 @@ class ApiClient {
 
   async getAdminMonitoringErrors(limit = 50): Promise<any> {
     const response = await this.client.get('/admin/monitoring/errors', { params: { limit } });
+    return response.data;
+  }
+
+  async getAdminModels(): Promise<AdminModelsListResponse> {
+    const response = await this.client.get<AdminModelsListResponse>('/admin/models/');
+    return response.data;
+  }
+
+  async getAdminModel(modelId: number): Promise<any> {
+    const response = await this.client.get(`/admin/models/${modelId}`);
+    return response.data;
+  }
+
+  async activateAdminModel(modelId: number): Promise<any> {
+    const response = await this.client.post(`/admin/models/${modelId}/activate`);
+    return response.data;
+  }
+
+  async deactivateAdminModel(modelId: number): Promise<any> {
+    const response = await this.client.post(`/admin/models/${modelId}/deactivate`);
+    return response.data;
+  }
+
+  async getAdminBankPdfMetadataRules(params?: {
+    bank_key?: string;
+    enabled?: boolean;
+    page?: number;
+    page_size?: number;
+  }): Promise<{ items: any[]; total: number }> {
+    const response = await this.client.get('/admin/bank-pdf-metadata-rules/', { params });
+    return response.data;
+  }
+
+  async createAdminBankPdfMetadataRule(data: {
+    bank_key: string;
+    channel?: string;
+    field?: string;
+    match_kind?: string;
+    pattern: string;
+    priority?: number;
+    enabled?: boolean;
+    comment?: string | null;
+  }): Promise<any> {
+    const response = await this.client.post('/admin/bank-pdf-metadata-rules/', data);
+    return response.data;
+  }
+
+  async deleteAdminBankPdfMetadataRule(ruleId: number): Promise<void> {
+    await this.client.delete(`/admin/bank-pdf-metadata-rules/${ruleId}`);
+  }
+
+  async getAdminReferenceReceiptTemplates(params?: {
+    bank_key?: string;
+    q?: string;
+    page?: number;
+    page_size?: number;
+  }): Promise<{ items: any[]; total: number }> {
+    const response = await this.client.get('/admin/reference-receipt-templates/', { params });
+    return response.data;
+  }
+
+  async getAdminReferenceReceiptTemplate(id: number): Promise<any> {
+    const response = await this.client.get(`/admin/reference-receipt-templates/${id}`);
+    return response.data;
+  }
+
+  async uploadAdminReferenceReceiptTemplate(data: {
+    file: File;
+    bank_key: string;
+    display_name: string;
+    slug?: string;
+    notes?: string;
+  }): Promise<any> {
+    const form = new FormData();
+    form.append('file', data.file);
+    form.append('bank_key', data.bank_key);
+    form.append('display_name', data.display_name);
+    if (data.slug) form.append('slug', data.slug);
+    if (data.notes) form.append('notes', data.notes);
+    const response = await this.client.post('/admin/reference-receipt-templates/', form, {
+      headers: { 'Content-Type': 'multipart/form-data' },
+    });
+    return response.data;
+  }
+
+  async deleteAdminReferenceReceiptTemplate(id: number): Promise<void> {
+    await this.client.delete(`/admin/reference-receipt-templates/${id}`);
+  }
+
+  async addAdminReferenceRoi(
+    templateId: number,
+    body: {
+      page_index?: number;
+      x0: number;
+      y0: number;
+      x1: number;
+      y1: number;
+      roi_type?: string;
+      label?: string | null;
+    },
+  ): Promise<any> {
+    const response = await this.client.post(
+      `/admin/reference-receipt-templates/${templateId}/rois`,
+      body,
+    );
+    return response.data;
+  }
+
+  async deleteAdminReferenceRoi(roiId: number): Promise<void> {
+    await this.client.delete(`/admin/reference-receipt-templates/rois/${roiId}`);
+  }
+
+  async getAdminModelMetrics(modelId: number, period = '7d'): Promise<any> {
+    const response = await this.client.get(`/admin/models/${modelId}/metrics`, { params: { period } });
     return response.data;
   }
 }

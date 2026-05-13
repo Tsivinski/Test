@@ -8,6 +8,7 @@ import { useAuthStore } from './store/authStore';
 import { useThemeStore } from './store/themeStore';
 import { AdminuxLayout } from './components/layout/AdminuxLayout';
 import { ProtectedRoute } from './components/common/ProtectedRoute';
+import { GuestRoute } from './components/common/GuestRoute';
 import { WebSocketProvider } from './components/common/WebSocketProvider';
 import { Login } from './pages/Login';
 import { Register } from './pages/Register';
@@ -21,6 +22,9 @@ import { AdminUsers } from './pages/admin/Users';
 import { AdminCompanies } from './pages/admin/Companies';
 import { AdminModels } from './pages/admin/Models';
 import { AdminMonitoring } from './pages/admin/Monitoring';
+import { AdminPdfMetadata } from './pages/admin/PdfMetadata';
+import { AdminReferenceReceipts } from './pages/admin/ReferenceReceipts';
+import { AdminReferenceReceiptDetail } from './pages/admin/ReferenceReceiptDetail';
 import './styles/adminux.scss';
 import './styles/index.css';
 import './pages/Auth.css';
@@ -61,9 +65,30 @@ const App: React.FC = () => {
         />
         
         <Routes>
-        <Route path="/login" element={<Login />} />
-        <Route path="/register" element={<Register />} />
-        <Route path="/forgot-password" element={<ForgotPassword />} />
+        <Route
+          path="/login"
+          element={
+            <GuestRoute>
+              <Login />
+            </GuestRoute>
+          }
+        />
+        <Route
+          path="/register"
+          element={
+            <GuestRoute>
+              <Register />
+            </GuestRoute>
+          }
+        />
+        <Route
+          path="/forgot-password"
+          element={
+            <GuestRoute>
+              <ForgotPassword />
+            </GuestRoute>
+          }
+        />
         
         <Route path="/" element={
           <ProtectedRoute>
@@ -124,6 +149,24 @@ const App: React.FC = () => {
         <Route path="/admin/monitoring" element={
           <ProtectedRoute requireRole="admin">
             <AdminuxLayout><AdminMonitoring /></AdminuxLayout>
+          </ProtectedRoute>
+        } />
+
+        <Route path="/admin/pdf-metadata" element={
+          <ProtectedRoute requireRole="admin">
+            <AdminuxLayout><AdminPdfMetadata /></AdminuxLayout>
+          </ProtectedRoute>
+        } />
+
+        <Route path="/admin/reference-receipts" element={
+          <ProtectedRoute requireRole="admin">
+            <AdminuxLayout><AdminReferenceReceipts /></AdminuxLayout>
+          </ProtectedRoute>
+        } />
+
+        <Route path="/admin/reference-receipts/:id" element={
+          <ProtectedRoute requireRole="admin">
+            <AdminuxLayout><AdminReferenceReceiptDetail /></AdminuxLayout>
           </ProtectedRoute>
         } />
 

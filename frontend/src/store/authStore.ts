@@ -2,6 +2,7 @@
  * Authentication store using Zustand.
  */
 import { create } from 'zustand';
+import { AxiosError } from 'axios';
 import { User } from '../types';
 import { api } from '../services/api';
 import { setTokens, clearTokens, getAccessToken } from '../utils/tokenStorage';
@@ -15,6 +16,13 @@ interface AuthState {
   logout: () => Promise<void>;
   loadUser: () => Promise<void>;
   setUser: (user: User | null) => void;
+}
+
+function shouldLogAuthError(error: unknown): boolean {
+  const axiosError = error as AxiosError | undefined;
+  const status = axiosError?.response?.status;
+  // 401/403 часто ожидаемы при протухшем токене или после logout.
+  return status !== 401 && status !== 403;
 }
 
 export const useAuthStore = create<AuthState>((set) => ({
@@ -52,7 +60,9 @@ export const useAuthStore = create<AuthState>((set) => ({
     try {
       await api.logout();
     } catch (error) {
-      console.error('Logout error:', error);
+      if (shouldLogAuthError(error)) {
+        console.error('Logout error:', error);
+      }
     } finally {
       clearTokens();
       set({ user: null, isAuthenticated: false });
@@ -70,7 +80,9 @@ export const useAuthStore = create<AuthState>((set) => ({
       const user = await api.getCurrentUser();
       set({ user, isAuthenticated: true, isLoading: false });
     } catch (error) {
-      console.error('Load user error:', error);
+      if (shouldLogAuthError(error)) {
+        console.error('Load user error:', error);
+      }
       clearTokens();
       set({ user: null, isAuthenticated: false, isLoading: false });
     }
