@@ -22,8 +22,8 @@
 ## 1) Скачивание проекта
 
 ```bash
-git clone <YOUR_REPO_URL> PDF
-cd PDF
+git clone https://github.com/T-Nikor/PDF-check.git
+cd PDF-check
 ```
 
 ---
